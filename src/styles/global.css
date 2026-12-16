@@ -1,15 +1,15 @@
 @import "tailwindcss";
 @import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
 @import "@fontsource/inter/latin-600.css";
-@import "@fontsource/plus-jakarta-sans/latin-600.css";
 @import "@fontsource/plus-jakarta-sans/latin-700.css";
 @import "@fontsource/plus-jakarta-sans/latin-800.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Jakarta Fallback", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-teal: #0f3d3e;
   --color-teal-mid: #146c6e;
   --color-cta: #d9381e;
@@ -22,9 +22,28 @@
   --color-night-card: #112628;
 }
 
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 95%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  overflow-x: clip;
 }
 
 html.dark {
@@ -82,7 +101,7 @@ textarea,
 input[type="text"],
 input[type="email"],
 input[type="search"] {
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .sg-preview {
@@ -251,6 +270,31 @@ html.dark .pill {
   border-color: #0f3d3e;
 }
 
+.device-stage {
+  min-height: 34rem;
+}
+
+.device-stage .mock-tab[aria-selected="true"] {
+  background: #fff;
+  color: #0f3d3e;
+  border-color: #fff;
+}
+
+#schriftarten > ul > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+details.faq {
+  min-height: 44px;
+}
+
+.btn-ghost[aria-pressed="true"] {
+  border-color: #146c6e;
+  background: #146c6e;
+  color: #fff;
+}
+
 [data-tattoo-stage][data-tone="light"] {
   background: #f3d2b5;
   color: #2a211c;
@@ -290,10 +334,11 @@ html.dark .pill {
 }
 
 .hero-glow {
-  background:
-    radial-gradient(ellipse 55% 70% at 92% 8%, rgba(217, 56, 30, 0.14), transparent 62%),
-    radial-gradient(ellipse 48% 60% at 0% 0%, rgba(20, 108, 110, 0.18), transparent 58%),
-    #faf9f6;
+  background-color: #faf9f6;
+  background-image:
+    radial-gradient(rgba(15, 61, 62, 0.16) 1px, transparent 1px),
+    radial-gradient(ellipse 48% 55% at 88% 0%, rgba(20, 108, 110, 0.1), transparent 62%);
+  background-size: 18px 18px, auto;
 }
 
 html.dark .hero-glow {
