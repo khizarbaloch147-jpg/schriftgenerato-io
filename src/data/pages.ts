@@ -40,47 +40,47 @@ const homeFaqs: Faq[] = [
 
 const instagramFaqs: Faq[] = [
   {
-    q: "Kann ich die Schrift direkt in der Instagram-App einfügen?",
-    a: "Ja. Tippe den Text oben ein, tippe auf „Kopieren“ und füge ihn in Bio, Caption, Highlight oder Kommentar ein. Instagram übernimmt die Unicode-Zeichen aus der Zwischenablage. Eine separate Tastatur-App brauchst du nicht.",
+    q: "Kann ich die Schriftarten direkt in der Instagram-App einfügen?",
+    a: "Ja. Tippe deinen Text hier ein, klicke auf „Kopieren“, öffne Instagram, gehe auf „Profil bearbeiten“ und füge den Text per langem Tippen in dein Bio-Feld oder deine Bildunterschrift ein.",
   },
   {
-    q: "Sind diese Schriftarten auf Instagram erlaubt?",
-    a: "Ja. Du verwendest normale Textzeichen, keine verbotene Funktion. Instagram zeigt die üblichen Unicode-Stile in Bio, Beitrag und Kommentar. Einzelne sehr seltene Zeichen können als Kästchen ausfallen – nimm dann einen der Stile, die diese Seite vorfiltert.",
+    q: "Ist die Nutzung von Unicode-Schriften auf Instagram erlaubt?",
+    a: "Ja, absolut. Da es sich um reguläre Zeichen aus dem offiziellen Unicode-Standard handelt, verstößt du damit gegen keine Instagram-Richtlinien und riskierst keinerlei Einschränkungen für deinen Account.",
   },
   {
-    q: "Eignen sich Kapitälchen und kursive Serifen für die Bio?",
-    a: "Ja. Kleine Kapitälchen und eine kursive Serifenschrift bleiben auf dem Handy gut lesbar. Sehr enge Fraktur oder übereinanderliegende Effekte solltest du nur für einzelne Wörter nutzen, nicht für die ganze Bio.",
+    q: "Welche Schriftart eignet sich am besten für eine ästhetische Insta-Bio?",
+    a: "Für ruhige, minimalistische Profile sind Kleine Kapitälchen (ᴋʟᴇɪɴᴇ ᴋᴀᴘɪᴛäʟᴄʜᴇɴ) und Kursiv Serif (𝐾𝑢𝑟𝑠𝑖𝑣) besonders beliebt, da sie edel wirken und auch auf kleinen Bildschirmen gestochen scharf bleiben.",
   },
   {
-    q: "Warum wird meine Bio abgeschnitten?",
-    a: "Die Bio endet nach 150 Zeichen. Trenner, Emojis und die meisten Unicode-Buchstaben zählen je als ein Zeichen, kombinierende Umlautpunkte können zusätzlich zählen. Kürze den Text oder lies die Zeichenzahl oben ab, bevor du speicherst.",
+    q: "Warum werden manche extrem verschnörkelten Zeichen in meiner Bio abgeschnitten?",
+    a: "Manche Zierzeichen besitzen eine größere Zeilenhöhe als normale Buchstaben. Prüfe nach dem Speichern kurz dein Profil auf dem Smartphone – falls oben oder unten ein Schnörkel angeschnitten wird, wähle eine etwas kompaktere Schreibschrift.",
   },
   {
-    q: "Funktionieren die Schriften auch in Reels und Kommentaren?",
-    a: "Ja. Dieselbe Zwischenablage gilt für Reel-Text, den Cover-Text, Kommentare und Bildunterschriften. Automatische Untertitel, die Instagram aus der Sprache erzeugt, bleiben in der Schrift der App – dort zählt das Gesprochene, nicht das Unicode.",
+    q: "Funktioniert der Generator auch für Instagram Reels und Kommentare?",
+    a: "Ja, du kannst die kopierten Schriftarten genauso in Reels-Beschreibungen, Story-Textfeldern und Kommentaren verwenden.",
   },
 ];
 
 const tattooFaqs: Faq[] = [
   {
-    q: "Kann ich den Text als Schablone zum Studio mitnehmen?",
-    a: "Als Vorlage ja. Kopiere den Schriftzug oder mach einen Screenshot der Tattoo-Vorschau und zeig ihn im Gespräch. Die eigentliche Schablone zeichnet das Studio passend zu Hautstelle, Nadeln und deinem Körper. Ein Unicode-Text ist keine fertige Transferfolie.",
+    q: "Kann ich die erzeugte Schrift direkt als Tattoo-Vorlage (Stencil) verwenden?",
+    a: "Du kannst deinen Wunschtext kopieren, als Screenshot speichern oder ausdrucken und mit ins Studio nehmen. Dein Tätowierer nutzt deine Auswahl als Stil-Referenz und zeichnet daraus eine sauber skalierte Vorlage für deine Haut.",
   },
   {
-    q: "Eignet sich Fineline auch für sehr kleine Schriftzüge?",
-    a: "Nur bedingt. Fineline bleibt lesbar, solange die Buchstaben nicht ineinanderlaufen. Unterhalb einer gewissen Größe verschwinden die dünnen Linien. Für sehr kleine Stellen wähle kurze Wörter, klare Formen und kläre die Mindestgröße im Studio.",
+    q: "Welche Schriftart eignet sich am besten für ein kleines Fineline-Tattoo?",
+    a: "Für sehr kleine Stellen wie Finger, Knöchel oder hinter dem Ohr eignen sich schlichte, offene Schreibschriften oder schmale Schreibmaschinen-Schriften am besten, weil sie wenig geschlossene Schleifen haben und langfristig gut lesbar bleiben.",
   },
   {
-    q: "Kann ich Zahlen, Daten und römische Ziffern umwandeln?",
-    a: "Ja. Ziffern und viele Satzzeichen werden mit umgewandelt. Römische Zahlen wie XIV.VII.MMXXVI bleiben als Buchstaben und Punkte erhalten. Kontrolliere das Datum Zeichen für Zeichen, bevor du es stechen lässt.",
+    q: "Kann ich im Tattoo Schriftgenerator auch Zahlen und Daten testen?",
+    a: "Ja. Sowohl klassische Ziffern als auch römische Zahlen (z. B. XIV.VII.MMXXVI für ein Hochzeits- oder Geburtsdatum) lassen sich direkt eingeben und in verschiedenen Stilen darstellen.",
   },
   {
     q: "Ist der Tattoo Schriftgenerator kostenlos?",
-    a: "Ja. Du kannst beliebig viele Sprüche vergleichen, kopieren und als Favorit merken – ohne Anmeldung und ohne Download. Das Stechen selbst bleibt eine Absprache mit dem Studio.",
+    a: "Ja, du kannst unbegrenzt viele Namen, Daten und Sprüche ausprobieren, miteinander vergleichen und kopieren, ohne dich anzumelden.",
   },
   {
-    q: "Lieber Großbuchstaben oder Groß- und Kleinschreibung?",
-    a: "Reine Großbuchstaben wirken ruhiger und sind aus der Distanz oft klarer, besonders bei Altdeutsch und Fineline. Gemischte Schreibschrift wirkt persönlicher, braucht aber mehr Höhe für Ober- und Unterlängen. Teste beide Varianten in der Vorschau und an der geplanten Körperstelle.",
+    q: "Hilft mir der Generator auch bei der Wahl zwischen Groß- und Kleinschreibung?",
+    a: "Ja – und genau das solltest du testen. Verschnörkelte Fraktur- oder Kalligraphie-Schriften sehen in reinen Großbuchstaben (VERSALIEN) oft schwer entzifferbar aus, während gemischte Groß- und Kleinschreibung sofort harmonisch wirkt.",
   },
 ];
 
