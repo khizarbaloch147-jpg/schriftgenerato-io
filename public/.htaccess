@@ -1,0 +1,53 @@
+# Canonical host: https://schriftgenerato.io (HTTPS, no www, trailing slash on directories)
+AddDefaultCharset UTF-8
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www -> apex
+  RewriteCond %{HTTP_HOST} ^www\.schriftgenerato\.io$ [NC]
+  RewriteRule ^ https://schriftgenerato.io%{REQUEST_URI} [L,R=301]
+
+  # HTTP -> HTTPS. Skip when a proxy already terminated TLS (avoids redirect loops on Hostinger).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://schriftgenerato.io%{REQUEST_URI} [L,R=301]
+
+  # /sitemap.xml -> generated index
+  RewriteRule ^sitemap\.xml$ /sitemap-index.xml [L]
+
+  # Directory URLs keep a trailing slash (Astro build.format = directory).
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ https://schriftgenerato.io/$1/ [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  <FilesMatch "\.(css|js|mjs|woff2|svg|ico|webp|png|jpg|jpeg|gif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

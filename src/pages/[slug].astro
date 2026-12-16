@@ -1,0 +1,28 @@
+---
+import Generator from "../components/Generator.astro";
+import Legal from "../components/Legal.astro";
+import { pages } from "../data/pages";
+import { buildGraph, canonicalFor } from "../data/seo";
+import type { Page } from "../data/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return pages
+    .filter((page) => page.slug !== "")
+    .map((page) => ({
+      params: { slug: page.slug },
+      props: { page },
+    }));
+}
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+const canonical = canonicalFor(page.slug);
+---
+
+<BaseLayout title={page.title} description={page.description} canonical={canonical} jsonLd={buildGraph(page, canonical)}>
+  {page.kind === "generator" ? <Generator page={page} /> : <Legal page={page} />}
+</BaseLayout>

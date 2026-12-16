@@ -1,0 +1,42 @@
+---
+import { legalLinks, platformLinks, styleLinks } from "../data/nav";
+const year = 2026;
+---
+
+<footer class="bg-[#0F3D3E] text-white">
+  <div class="mx-auto grid w-full min-w-0 max-w-6xl gap-8 px-4 py-12 sm:px-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="min-w-0">
+      <p class="font-display text-lg font-bold tracking-tight">schriftgenerato.io</p>
+      <p class="mt-3 text-sm leading-relaxed text-white/80">
+        Unicode-Schriftarten direkt im Browser. Kostenlos, ohne Anmeldung, mit Umlauten für ä, ö, ü und ß.
+      </p>
+    </div>
+    <div class="min-w-0">
+      <p class="text-sm font-semibold uppercase tracking-wide text-white/70">Plattform-Generatoren</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {platformLinks.map((link) => (
+          <li><a class="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <p class="text-sm font-semibold uppercase tracking-wide text-white/70">Schriftstile &amp; Effekte</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {styleLinks.map((link) => (
+          <li><a class="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="min-w-0">
+      <p class="text-sm font-semibold uppercase tracking-wide text-white/70">Rechtliches</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        {legalLinks.map((link) => (
+          <li><a class="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/15 px-4 py-4 text-center text-xs text-white/70 sm:px-6">
+    © {year} schriftgenerato.io
+  </div>
+</footer>

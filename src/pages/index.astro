@@ -1,0 +1,12 @@
+---
+import Generator from "../components/Generator.astro";
+import { homePage } from "../data/pages";
+import { buildGraph, canonicalFor } from "../data/seo";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const canonical = canonicalFor(homePage.slug);
+---
+
+<BaseLayout title={homePage.title} description={homePage.description} canonical={canonical} jsonLd={buildGraph(homePage, canonical)}>
+  <Generator page={homePage} />
+</BaseLayout>

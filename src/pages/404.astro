@@ -1,0 +1,24 @@
+---
+import { buildGraph } from "../data/seo";
+import type { Page } from "../data/types";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const page: Page = {
+  slug: "404",
+  kind: "legal",
+  title: "Seite nicht gefunden | schriftgenerato.io",
+  description: "Diese Seite gibt es auf schriftgenerato.io nicht. Zurück zum kostenlosen Schriftgenerator.",
+  h1: "Diese Seite gibt es nicht",
+  crumb: "404",
+};
+const canonical = "https://schriftgenerato.io/404.html";
+---
+
+<BaseLayout title={page.title} description={page.description} canonical={canonical} jsonLd={buildGraph(page, canonical)} noindex={true}>
+  <section class="mx-auto w-full min-w-0 max-w-3xl px-4 py-16 sm:px-6">
+    <p class="text-sm font-semibold uppercase tracking-wide text-[#146C6E]">404</p>
+    <h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Diese Seite gibt es nicht</h1>
+    <p class="mt-4 text-base leading-relaxed">Der Link ist veraltet oder der Pfad ist falsch. Der Schriftgenerator liegt auf der Startseite.</p>
+    <a href="/" class="btn-copy mt-6 inline-flex">Zum Schriftgenerator</a>
+  </section>
+</BaseLayout>
