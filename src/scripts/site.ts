@@ -238,6 +238,70 @@ function initGenerator(): GeneratorApi | null {
     paintMockup();
   }
 
+  const tips: Record<string, string> = {
+    profilname: "Kurze Namen bleiben in der Profilzeile lesbar. Fette und doppelte Striche sitzen dort am ruhigsten.",
+    bio: "Für die Bio eignen sich Schreibschrift und Kapitälchen. Sehr hohe Zeichen können oben oder unten angeschnitten werden.",
+    fineline: "Am Handgelenk zählen offene, schmale Formen. Fineline und Schreibmaschine bleiben auch klein lesbar.",
+    chicano: "Chicano-Schriftzüge brauchen Höhe. Gemischte Groß- und Kleinschreibung wirkt klarer als reine Versalien.",
+    status: "Status und Kanalnamen dürfen auffallen. Fett, Sterne und Rahmen wirken im Chat sofort.",
+    instagram: "Diese Stile bleiben in Bio, Name und Caption auf dem Handy lesbar.",
+    tattoo: "Schreibschrift, Fraktur und Schreibmaschine eignen sich als Vorlage fürs Studio.",
+    messenger: "WhatsApp und Discord zeigen diese Zeichen in Status, Nachricht und Kanalname.",
+  };
+
+  function blueprintName(next: string): string {
+    if (next === "tattoo" || next === "fineline" || next === "chicano") return "tattoo";
+    if (next === "messenger" || next === "whatsapp" || next === "discord" || next === "status") return "messenger";
+    if (next === "instagram" || next === "profilname" || next === "bio") return "instagram";
+    const current = root.querySelector("[data-mockup-tab][aria-selected='true']");
+    if (current instanceof HTMLButtonElement) {
+      return current.dataset.mockupTab === "whatsapp" ? "messenger" : current.dataset.mockupTab || "instagram";
+    }
+    return "instagram";
+  }
+
+  function paintBlueprint(name: string): void {
+    root.querySelectorAll("[data-blueprint]").forEach((node) => {
+      if (node instanceof HTMLElement) node.hidden = node.dataset.blueprint !== name;
+    });
+  }
+
+  function paintFinder(next: string): void {
+    paintBlueprint(blueprintName(next));
+    const tip = root.querySelector("[data-finder-tip]");
+    if (tip) {
+      tip.textContent = tips[next] ?? "Wähle einen leuchtenden Punkt. Die passenden Stile erscheinen hier und in der Liste.";
+    }
+    const box = root.querySelector("[data-finder-results]");
+    if (!(box instanceof HTMLElement)) return;
+    box.replaceChildren();
+    const matches = styles
+      .filter((item) => {
+        if (next === "alle" || next === "favoriten") return item.tokens.includes("beliebt");
+        if (next === "messenger") return item.tokens.includes("whatsapp") || item.tokens.includes("discord");
+        return item.tokens.includes(next);
+      })
+      .slice(0, 6);
+    for (const item of matches) {
+      const row = document.createElement("li");
+      row.className = "finder-row rounded-xl bg-white/10 px-2 py-1";
+      const name = document.createElement("span");
+      name.className = "min-w-0 truncate text-sm font-semibold";
+      name.textContent = item.name;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn-copy shrink-0 px-3 text-sm";
+      button.dataset.label = "Kopieren";
+      button.textContent = "Kopieren";
+      button.addEventListener("click", () => {
+        const text = item.apply(currentText());
+        void copyText(text).then((ok) => showCopied(button, ok));
+      });
+      row.append(name, button);
+      box.append(row);
+    }
+  }
+
   function show(next: string): void {
     token = next;
     let shown = 0;
@@ -270,6 +334,7 @@ function initGenerator(): GeneratorApi | null {
         ? "Noch keine Favoriten. Tippe auf den Stern bei einer Schriftart."
         : "Keine Schriftarten für diesen Filter.";
     }
+    paintFinder(next);
   }
 
   root.querySelectorAll("[data-filter]").forEach((pill) => {
@@ -283,7 +348,6 @@ function initGenerator(): GeneratorApi | null {
     tab.addEventListener("click", () => {
       if (!(tab instanceof HTMLButtonElement)) return;
       show(tab.dataset.finderTab ?? "alle");
-      document.getElementById("schriftarten")?.scrollIntoView({ behavior: "smooth" });
     });
   });
 
@@ -291,8 +355,22 @@ function initGenerator(): GeneratorApi | null {
     pill.addEventListener("click", () => {
       if (!(pill instanceof HTMLButtonElement)) return;
       show(pill.dataset.hotspot ?? "alle");
-      document.getElementById("schriftarten")?.scrollIntoView({ behavior: "smooth" });
     });
+  });
+
+  const previewSizes = ["sm", "md", "lg"] as const;
+  let previewSize = 1;
+  const grid = document.getElementById("schriftarten");
+  const applyPreviewSize = (): void => {
+    if (grid) grid.dataset.previewSize = previewSizes[previewSize] ?? "md";
+  };
+  root.querySelector("[data-preview-size='down']")?.addEventListener("click", () => {
+    previewSize = Math.max(0, previewSize - 1);
+    applyPreviewSize();
+  });
+  root.querySelector("[data-preview-size='up']")?.addEventListener("click", () => {
+    previewSize = Math.min(previewSizes.length - 1, previewSize + 1);
+    applyPreviewSize();
   });
 
   cards.forEach((card) => {
@@ -319,6 +397,13 @@ function initGenerator(): GeneratorApi | null {
       saveFavs(favs);
       paintFavs();
       if (token === "favoriten") show("favoriten");
+    });
+    card.querySelector("[data-preview-jump]")?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      selectedId = id;
+      hoverId = null;
+      paintMockup();
+      document.getElementById("live-showcase")?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
     const copy = card.querySelector("[data-copy]");
     copy?.addEventListener("click", (event) => {
@@ -351,14 +436,15 @@ function initGenerator(): GeneratorApi | null {
         if (!(panel instanceof HTMLElement)) return;
         panel.hidden = panel.dataset.mockupPanel !== name;
       });
+      paintBlueprint(name === "whatsapp" ? "messenger" : name);
     });
   });
 
   const stage = root.querySelector("[data-tattoo-stage]");
   root.querySelectorAll("[data-skin]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (!(btn instanceof HTMLButtonElement) || !(stage instanceof HTMLElement)) return;
-      const tone = btn.dataset.skin === "dark" ? "dark" : "light";
+      if (!(btn instanceof HTMLButtonElement) || !(stage instanceof SVGElement || stage instanceof HTMLElement)) return;
+      const tone = btn.dataset.skin === "dark" ? "dark" : btn.dataset.skin === "mid" ? "mid" : "light";
       stage.dataset.tone = tone;
       root.querySelectorAll("[data-skin]").forEach((other) => {
         if (other instanceof HTMLButtonElement) {
@@ -370,9 +456,10 @@ function initGenerator(): GeneratorApi | null {
 
   const slider = root.querySelector("[data-tattoo-size]");
   const sizeLabel = root.querySelector("[data-size-label]");
-  if (slider instanceof HTMLInputElement && stage instanceof HTMLElement) {
+  const ink = root.querySelector("[data-tattoo-ink]");
+  if (slider instanceof HTMLInputElement && ink instanceof SVGElement) {
     const applySize = (): void => {
-      stage.style.fontSize = `${slider.value}px`;
+      ink.style.fontSize = `${slider.value}px`;
       if (sizeLabel) sizeLabel.textContent = `${slider.value} px`;
     };
     slider.addEventListener("input", applySize);

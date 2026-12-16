@@ -288,3 +288,194 @@ html.dark .pill {
 .prose-wrap a {
   overflow-wrap: anywhere;
 }
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 55% 70% at 92% 8%, rgba(217, 56, 30, 0.14), transparent 62%),
+    radial-gradient(ellipse 48% 60% at 0% 0%, rgba(20, 108, 110, 0.18), transparent 58%),
+    #faf9f6;
+}
+
+html.dark .hero-glow {
+  background:
+    radial-gradient(ellipse 55% 70% at 92% 8%, rgba(217, 56, 30, 0.22), transparent 62%),
+    radial-gradient(ellipse 48% 60% at 0% 0%, rgba(20, 108, 110, 0.28), transparent 58%),
+    #0b191a;
+}
+
+.glass-pill {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 61, 62, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+html.dark .glass-pill {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(17, 38, 40, 0.72);
+  color: #f4f1ea;
+}
+
+.phone-shell {
+  border-radius: 2rem;
+  border: 10px solid #141414;
+  background: #0e0e0e;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.phone-screen {
+  overflow: hidden;
+  border-radius: 1.15rem;
+  background: #fff;
+  color: #0f172a;
+}
+
+.story-ring {
+  padding: 2px;
+  border-radius: 999px;
+  background: conic-gradient(from 200deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34);
+}
+
+.ig-bio.sg-preview,
+.chat-line.sg-preview {
+  padding: 0.35rem 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.style-card {
+  position: relative;
+}
+
+.style-card .accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #146c6e, #d9381e);
+  transition: transform 0.2s ease;
+}
+
+.style-card:hover .accent-bar,
+[data-selected="true"] .style-card .accent-bar {
+  transform: scaleX(1);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html.dark .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #0b191a;
+  color: #f4f1ea;
+}
+
+#schriftarten[data-preview-size="sm"] .sg-preview {
+  font-size: 1rem;
+}
+
+#schriftarten[data-preview-size="lg"] .sg-preview {
+  font-size: 1.65rem;
+}
+
+.scene-card {
+  overflow: hidden;
+}
+
+.scene-art {
+  height: 148px;
+}
+
+.hotspot {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hotspot span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d9381e;
+  box-shadow: 0 0 0 0 rgba(217, 56, 30, 0.55);
+  animation: pulse 1.8s ease-out infinite;
+}
+
+.hotspot[aria-pressed="true"] span {
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(217, 56, 30, 0.85);
+}
+
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 12px rgba(217, 56, 30, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 56, 30, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot span,
+  .style-card .accent-bar {
+    animation: none;
+    transition: none;
+  }
+}
+
+[data-tattoo-stage][data-tone="light"] .arm-fill {
+  fill: #f3d2b5;
+}
+
+[data-tattoo-stage][data-tone="mid"] .arm-fill {
+  fill: #c48a5a;
+}
+
+[data-tattoo-stage][data-tone="dark"] .arm-fill {
+  fill: #6b3e2e;
+}
+
+[data-tattoo-stage][data-tone="light"] .ink,
+[data-tattoo-stage][data-tone="mid"] .ink {
+  fill: #2a211c;
+}
+
+[data-tattoo-stage][data-tone="dark"] .ink {
+  fill: #f8f1ea;
+}
+
+.skin-swatch[aria-pressed="true"] {
+  outline: 2px solid #d9381e;
+  outline-offset: 2px;
+}
+
+.finder-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

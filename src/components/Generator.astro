@@ -6,7 +6,6 @@ import {
   DEFAULT_TEXT,
   FILTERS,
   FINDER_TABS,
-  HOTSPOTS,
   PROBE_TEXT,
   getStyle,
   styleMatches,
@@ -48,6 +47,49 @@ const steps = [
   { n: "04", title: "Überall einfügen", text: "Bio, Status, Chat oder Tattoo-Vorlage – einfügen genügt." },
 ];
 const mockup = page.mockup ?? "instagram";
+const beforeAfter = [
+  {
+    kicker: "Instagram Bio",
+    before: "Kaffee, Bücher, Berlin",
+    after: `${getStyle("schreibschrift").apply("Kaffee")} ✦ ${getStyle("schreibschrift").apply("Bücher")} ✦ ${getStyle("schreibschrift").apply("Berlin")}`,
+  },
+  {
+    kicker: "Tattoo Spruch",
+    before: "Stark bleiben",
+    after: getStyle("schreibschrift").apply("Stark bleiben"),
+  },
+  {
+    kicker: "WhatsApp Gruppe",
+    before: "Familie 2026",
+    after: `【 ${getStyle("sans-fett").apply("Familie 2026")} 】`,
+  },
+];
+const scenes = [
+  {
+    href: "/instagram-schriftgenerator/",
+    title: "Instagram & TikTok Bios",
+    text: "Profilname, Bio und Caption in einem Stil, der auf dem Handy lesbar bleibt.",
+    art: "phone",
+  },
+  {
+    href: "/tattoo-schriftgenerator/",
+    title: "Tattoo Schriftzüge",
+    text: "Schreibschrift und Fineline zuerst an der Hautstelle prüfen, dann mitnehmen.",
+    art: "pen",
+  },
+  {
+    href: "/altdeutsch-schriftgenerator/",
+    title: "Altdeutsch & Fraktur",
+    text: "Gebrochene Schriften für kurze Namen, Daten und ruhige Schriftzüge.",
+    art: "gothic",
+  },
+  {
+    href: "/symbole-schriftgenerator/",
+    title: "Symbole, Herzen & Effekte",
+    text: "Trenner, Herzen und Rahmen, die du in einem Klick mitkopierst.",
+    art: "spark",
+  },
+];
 
 function isCurrent(href: string): boolean {
   if (href === "/") return path === "/";
@@ -61,7 +103,7 @@ function isCurrent(href: string): boolean {
   data-selected={selected.id}
   data-mockup={mockup}
 >
-  <section class="mx-auto w-full min-w-0 max-w-6xl px-4 pb-8 pt-6 sm:px-6">
+  <section class="hero-glow mx-auto w-full min-w-0 max-w-6xl px-4 pb-8 pt-6 sm:px-6">
     {page.slug ? (
       <nav aria-label="Brotkrumen" class="mb-3 text-sm text-slate-600 dark:text-slate-300">
         <a href="/" class="font-semibold text-[#146C6E]">Start</a>
@@ -112,57 +154,85 @@ function isCurrent(href: string): boolean {
         </ul>
       </div>
 
-      <div class="min-w-0 lg:sticky lg:top-28">
-        <div class="min-w-0 rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#112628] sm:p-5">
-          <div class="mb-3 flex flex-wrap gap-2">
-            <span class="rounded-full bg-[#146C6E] px-3 py-1 text-xs font-semibold text-white">60+ Stile</span>
-            <span class="rounded-full bg-[#0F3D3E] px-3 py-1 text-xs font-semibold text-white">0 Sek. Ladezeit</span>
-          </div>
+      <div id="live-showcase" class="relative min-w-0 scroll-mt-28 lg:sticky lg:top-28">
+        <div class="relative z-10 mb-[-1.1rem] flex flex-wrap gap-2 px-1">
+          <span class="glass-pill inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[11px] font-semibold">4.9 ★ Beliebt bei 50.000+ Nutzern</span>
+          <span class="glass-pill inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[11px] font-semibold">60+ Unicode-Stile</span>
+          <span class="glass-pill inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[11px] font-semibold">Sofort-Vorschau</span>
+        </div>
+        <div class="min-w-0 rounded-3xl border border-[#E2E8F0] bg-white p-3 pt-8 shadow-sm dark:border-white/10 dark:bg-[#112628] sm:p-4 sm:pt-9">
           <div role="tablist" aria-label="Live-Vorschau" class="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" role="tab" data-mockup-tab="instagram" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "instagram" ? "true" : "false"}>Instagram Bio</button>
-            <button type="button" role="tab" data-mockup-tab="tattoo" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "tattoo" ? "true" : "false"}>Tattoo Vorlage</button>
-            <button type="button" role="tab" data-mockup-tab="whatsapp" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "whatsapp" ? "true" : "false"}>WhatsApp Chat</button>
+            <button type="button" role="tab" data-mockup-tab="instagram" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "instagram" ? "true" : "false"}>Instagram</button>
+            <button type="button" role="tab" data-mockup-tab="tattoo" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "tattoo" ? "true" : "false"}>Tattoo</button>
+            <button type="button" role="tab" data-mockup-tab="whatsapp" class="mock-tab min-h-11 rounded-xl border border-[#E2E8F0] px-2 text-xs font-semibold leading-tight dark:border-white/15" aria-selected={mockup === "whatsapp" ? "true" : "false"}>WhatsApp</button>
           </div>
 
           <div data-mockup-panel="instagram" hidden={mockup !== "instagram"}>
-            <div class="min-w-0 overflow-hidden rounded-2xl border border-[#E2E8F0] dark:border-white/10">
-              <div class="flex items-center gap-3 border-b border-[#E2E8F0] px-3 py-3 dark:border-white/10">
-                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0F3D3E] text-xs font-bold text-white" aria-hidden="true">LV</div>
-                <div class="min-w-0">
-                  <p class="truncate text-sm font-semibold">Lina Vogel</p>
-                  <p class="truncate text-xs text-slate-500">@linavogel</p>
+            <div class="phone-shell mx-auto w-full max-w-[280px] p-1.5">
+              <div class="phone-screen">
+                <div class="mx-auto mt-1 h-1.5 w-16 rounded-full bg-[#141414]" aria-hidden="true"></div>
+                <div class="flex items-center gap-3 px-3 pb-2 pt-3">
+                  <div class="story-ring shrink-0" aria-hidden="true">
+                    <div class="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-[#146C6E] to-[#D9381E] text-xs font-bold text-white">LV</div>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="flex min-w-0 items-center gap-1 text-sm font-semibold">
+                      <span class="truncate">Lina Vogel</span>
+                      <svg width="14" height="14" viewBox="0 0 14 14" aria-label="Verifiziert"><circle cx="7" cy="7" r="7" fill="#0095F6"/><path d="M4 7.2 6 9.1 10 4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>
+                    </p>
+                    <p class="truncate text-xs text-slate-500">@linavogel</p>
+                  </div>
                 </div>
+                <p class="px-3 text-[11px] text-slate-600"><strong class="text-[#0F172A]">128</strong> Beiträge · <strong class="text-[#0F172A]">12,8K</strong> Follower</p>
+                <div class="flex gap-3 overflow-x-auto px-3 py-2" aria-hidden="true">
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">✦</span></span>
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">♡</span></span>
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">❀</span></span>
+                </div>
+                <p class="ig-bio sg-preview px-3 pb-4" data-mockup-text>{initial}</p>
               </div>
-              <p class="px-3 py-2 text-xs text-slate-600 dark:text-slate-300">128 Beiträge · 2.430 Follower</p>
-              <p class="sg-preview text-base" data-mockup-text>{initial}</p>
             </div>
           </div>
 
           <div data-mockup-panel="tattoo" hidden={mockup !== "tattoo"}>
-            {page.tattooTools ? (
-              <div class="mb-3 flex flex-col gap-2">
-                <div class="flex flex-wrap gap-2">
-                  <button type="button" data-skin="light" class="min-h-11 rounded-full border border-[#E2E8F0] px-4 text-sm font-semibold dark:border-white/15" aria-pressed="true">Helle Haut</button>
-                  <button type="button" data-skin="dark" class="min-h-11 rounded-full border border-[#E2E8F0] px-4 text-sm font-semibold dark:border-white/15" aria-pressed="false">Dunkle Haut</button>
-                </div>
-                <label class="block text-sm font-semibold">
-                  Schriftgröße <span data-size-label>28 px</span>
-                  <input data-tattoo-size type="range" min="18" max="42" value="28" class="mt-1 w-full" />
-                </label>
-              </div>
-            ) : null}
-            <p data-tattoo-stage data-tone="light" data-mockup-text class="sg-preview rounded-2xl text-center" style="font-size:28px">{initial}</p>
-            <p class="mt-2 text-xs text-slate-500">Vorlage, keine Schablone</p>
+            <div class="mb-2 flex flex-wrap items-center gap-2">
+              <button type="button" data-skin="light" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#f3d2b5] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="true">Hell</button>
+              <button type="button" data-skin="mid" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#c48a5a] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="false">Mittel</button>
+              <button type="button" data-skin="dark" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#6b3e2e] px-3 text-sm font-semibold text-[#f8f1ea]" aria-pressed="false">Dunkel</button>
+            </div>
+            <label class="mb-2 block text-sm font-semibold">
+              Schriftgröße <span data-size-label>28 px</span>
+              <input data-tattoo-size type="range" min="18" max="42" value="28" class="mt-1 w-full" />
+            </label>
+            <svg data-tattoo-stage data-tone="light" viewBox="0 0 360 230" class="h-auto w-full" role="img" aria-label="Tattoo-Vorlage auf einem Unterarm">
+              <defs>
+                <pattern id="stencil-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="1.2" cy="1.2" r="0.7" fill="#2a211c" opacity="0.28"></circle>
+                </pattern>
+                <path id="ink-curve" d="M48,132 C120,96 230,96 318,136" fill="none"></path>
+              </defs>
+              <path class="arm-fill" d="M18,78 C70,28 210,18 346,72 C352,118 338,176 300,196 C190,228 70,206 24,156 Z"></path>
+              <path d="M18,78 C70,28 210,18 346,72 C352,118 338,176 300,196 C190,228 70,206 24,156 Z" fill="url(#stencil-dots)"></path>
+              <text class="ink" data-tattoo-ink font-size="28" font-family="Georgia, serif">
+                <textPath href="#ink-curve" startOffset="50%" text-anchor="middle" data-mockup-text>{initial}</textPath>
+              </text>
+            </svg>
+            <p class="mt-1 text-xs text-slate-500">Vorlage, keine Schablone</p>
           </div>
 
           <div data-mockup-panel="whatsapp" hidden={mockup !== "whatsapp"}>
-            <div class="min-w-0 rounded-2xl bg-[#0F3D3E] p-3">
-              <div class="rounded-xl bg-[#EFEAE2] p-3 dark:bg-[#1c2c28]">
-                <p class="mb-2 text-xs font-semibold text-[#0F3D3E] dark:text-white">Lina</p>
-                <div class="ml-auto max-w-full min-w-0 rounded-lg bg-[#D9FDD3] px-3 py-2 text-[#0F172A]">
-                  <p class="sg-preview py-2 text-base" data-mockup-text>{initial}</p>
-                  <p class="text-right text-[11px] text-slate-600">12:24</p>
+            <div class="grid min-w-0 gap-2">
+              <div class="min-w-0 rounded-2xl bg-[#0b141a] p-3 text-white">
+                <p class="mb-2 text-xs font-semibold text-[#8ee4c0]">WhatsApp · Lina</p>
+                <div class="ml-auto max-w-full min-w-0 rounded-lg bg-[#005c4b] px-3 py-2">
+                  <p class="chat-line sg-preview" data-mockup-text>{initial}</p>
+                  <p class="text-right text-[11px] text-white/70">12:24</p>
                 </div>
+              </div>
+              <div class="min-w-0 rounded-2xl bg-[#313338] p-3 text-white">
+                <p class="mb-1 text-xs font-semibold text-[#b5bac1]">Discord · #allgemein</p>
+                <p class="truncate text-sm text-[#949ba4]"># <span data-mockup-text>{initial}</span></p>
+                <p class="chat-line sg-preview text-white" data-mockup-text>{initial}</p>
               </div>
             </div>
           </div>
@@ -179,10 +249,68 @@ function isCurrent(href: string): boolean {
     </div>
   </div>
 
-  <section id="schriftarten" class="scroll-mt-28 mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6">
+  <section class="mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="scenes-title">
+    <h2 id="scenes-title" class="font-display text-2xl font-bold tracking-tight">Beliebte Einsatzbereiche &amp; Stile</h2>
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+      {
+        scenes.map((scene) => (
+          <a href={scene.href} class="scene-card group min-w-0 rounded-2xl border border-[#E2E8F0] bg-white shadow-sm dark:border-white/10 dark:bg-[#112628]">
+            <div class={`scene-art ${scene.art === "phone" ? "bg-gradient-to-br from-[#0F3D3E] to-[#146C6E]" : scene.art === "pen" ? "bg-gradient-to-br from-[#3b241c] to-[#D9381E]" : scene.art === "gothic" ? "bg-gradient-to-br from-[#1c1917] to-[#146C6E]" : "bg-gradient-to-br from-[#146C6E] to-[#7c2d12]"}`}>
+              {scene.art === "phone" ? (
+                <svg viewBox="0 0 320 148" class="h-full w-full" aria-hidden="true">
+                  <rect x="118" y="18" width="84" height="112" rx="14" fill="#111" />
+                  <rect x="124" y="26" width="72" height="96" rx="8" fill="#fff" />
+                  <circle cx="160" cy="48" r="10" fill="#fff" stroke="#D9381E" stroke-width="2" />
+                  <text x="160" y="78" text-anchor="middle" font-size="10" fill="#0F3D3E">Bio</text>
+                  <circle cx="250" cy="36" r="16" fill="#FDE68A" />
+                  <text x="250" y="41" text-anchor="middle" font-size="14">✦</text>
+                </svg>
+              ) : null}
+              {scene.art === "pen" ? (
+                <svg viewBox="0 0 320 148" class="h-full w-full" aria-hidden="true">
+                  <path d="M70 110 C120 40 180 30 250 48" fill="none" stroke="#f8f1ea" stroke-width="2" />
+                  <path d="M228 36 L268 18 L252 58 Z" fill="#f8f1ea" />
+                  <text x="70" y="128" fill="#f8f1ea" font-size="18" font-family="Georgia, serif">fineline</text>
+                </svg>
+              ) : null}
+              {scene.art === "gothic" ? (
+                <svg viewBox="0 0 320 148" class="h-full w-full" aria-hidden="true">
+                  <path d="M160 18 L190 78 L250 78 L202 112 L220 168 L160 132 L100 168 L118 112 L70 78 L130 78 Z" fill="none" stroke="#f8f1ea" stroke-width="2" transform="scale(0.7) translate(70 8)" />
+                  <rect x="40" y="108" width="22" height="18" rx="2" fill="#f8f1ea" />
+                  <rect x="68" y="108" width="22" height="18" rx="2" fill="#f8f1ea" />
+                  <rect x="96" y="108" width="22" height="18" rx="2" fill="#f8f1ea" />
+                </svg>
+              ) : null}
+              {scene.art === "spark" ? (
+                <svg viewBox="0 0 320 148" class="h-full w-full" aria-hidden="true">
+                  <text x="28" y="86" fill="#fff" font-size="28">⋆⋅☆⋅⋆</text>
+                  <rect x="210" y="40" width="78" height="28" rx="14" fill="#fff" />
+                  <text x="249" y="59" text-anchor="middle" font-size="12" fill="#0F3D3E" font-weight="700">Fett</text>
+                  <rect x="210" y="78" width="78" height="28" rx="14" fill="#111" />
+                  <text x="249" y="97" text-anchor="middle" font-size="12" fill="#fff" text-decoration="line-through">Stil</text>
+                </svg>
+              ) : null}
+            </div>
+            <div class="p-4">
+              <h3 class="font-display text-lg font-bold tracking-tight">{scene.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{scene.text}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="schriftarten" data-preview-size="md" class="scroll-mt-28 mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6">
     <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
       <h2 class="font-display text-2xl font-bold tracking-tight">Schriftarten</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-300" data-visible-count>{visibleCount} Stile</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="text-sm text-slate-600 dark:text-slate-300" data-visible-count>{visibleCount} Stile</p>
+        <div class="flex gap-1" role="group" aria-label="Vorschau-Größe">
+          <button type="button" data-preview-size="down" class="btn-ghost min-w-11 px-3 text-sm" aria-label="Vorschau verkleinern">A-</button>
+          <button type="button" data-preview-size="up" class="btn-ghost min-w-11 px-3 text-base font-extrabold" aria-label="Vorschau vergrößern">A+</button>
+        </div>
+      </div>
     </div>
     <p data-empty hidden class="mb-4 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm dark:border-white/10 dark:bg-[#112628]">
       Noch keine Favoriten. Tippe auf den Stern bei einer Schriftart.
@@ -197,18 +325,30 @@ function isCurrent(href: string): boolean {
             hidden={styleMatches(item, preset) ? undefined : true}
             class="min-w-0 max-w-full"
           >
-            <article class="flex h-full min-w-0 flex-col rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+            <article class="style-card flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+              <span class="accent-bar" aria-hidden="true"></span>
               <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="font-display text-lg font-bold tracking-tight">{item.name}</h3>
-                  <p class="text-xs font-semibold uppercase tracking-wide text-[#146C6E]">{item.category}</p>
+                <div class="flex min-w-0 items-start gap-2">
+                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#146C6E]/10 text-[#146C6E]" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c4-1 6-6 10-8"/><path d="M3 15l2-2"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="font-display text-lg font-bold tracking-tight">{item.name}</h3>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#146C6E]">{item.category}</p>
+                  </div>
                 </div>
                 <button type="button" data-fav class="btn-star shrink-0" aria-pressed="false" aria-label={`${item.name} als Favorit speichern`}>
                   ☆
                 </button>
               </div>
-              <p class="sg-preview mt-3 rounded-xl bg-[#F4F1EA] text-[#0F172A] dark:bg-[#0B191A] dark:text-[#F4F1EA]" data-preview>{item.apply(DEFAULT_TEXT)}</p>
-              <button type="button" data-copy data-label="Kopieren" class="btn-copy mt-3 w-full">Kopieren</button>
+              <p class="sg-preview mt-3 rounded-xl bg-[#F4F1EA] py-5 leading-relaxed text-[#0F172A] dark:bg-[#0B191A] dark:text-[#F4F1EA]" data-preview>{item.apply(DEFAULT_TEXT)}</p>
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <button type="button" data-preview-jump class="btn-ghost" aria-label={`${item.name} in der Vorschau zeigen`}>
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>
+                  Vorschau
+                </button>
+                <button type="button" data-copy data-label="Kopieren" class="btn-copy">Kopieren</button>
+              </div>
             </article>
           </li>
         ))
@@ -217,26 +357,52 @@ function isCurrent(href: string): boolean {
   </section>
 
   <section class="bg-[#0F3D3E] text-white" aria-labelledby="finder-title">
-    <div class="mx-auto w-full min-w-0 max-w-6xl px-4 py-10 sm:px-6">
-      <h2 id="finder-title" class="font-display text-2xl font-bold tracking-tight text-white">Passende Stile finden</h2>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-white/80">Wähle den Ort. Die Empfehlung filtert die Schriftkarten darüber.</p>
-      <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3" role="tablist" aria-label="Einsatzort">
-        {
-          FINDER_TABS.map((tab) => (
-            <button type="button" data-finder-tab={tab.id} class="finder-tab min-h-11 rounded-xl px-3 text-sm font-semibold" aria-selected="false">
-              {tab.label}
-            </button>
-          ))
-        }
+    <div class="mx-auto grid w-full min-w-0 max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+      <div class="min-w-0">
+        <h2 id="finder-title" class="font-display text-2xl font-bold tracking-tight text-white">Passende Stile finden</h2>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/80">Tippe einen leuchtenden Punkt. Die Empfehlung steht direkt daneben und filtert die Schriftkarten.</p>
+        <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3" role="tablist" aria-label="Einsatzort">
+          {
+            FINDER_TABS.map((tab) => (
+              <button type="button" data-finder-tab={tab.id} class="finder-tab min-h-11 rounded-xl px-3 text-sm font-semibold" aria-selected="false">
+                {tab.label}
+              </button>
+            ))
+          }
+        </div>
+        <div class="relative mt-4 min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0b2c2d]">
+          <div data-blueprint="instagram" hidden={mockup === "tattoo" || mockup === "whatsapp"}>
+            <svg viewBox="0 0 360 240" class="h-auto w-full" aria-hidden="true">
+              <rect x="16" y="16" width="328" height="208" rx="18" fill="none" stroke="rgba(255,255,255,.45)" />
+              <circle cx="58" cy="58" r="18" fill="none" stroke="#fff" />
+              <rect x="90" y="44" width="120" height="10" rx="4" fill="rgba(255,255,255,.7)" />
+              <rect x="90" y="62" width="80" height="8" rx="4" fill="rgba(255,255,255,.35)" />
+              <rect x="28" y="100" width="304" height="46" rx="8" fill="none" stroke="rgba(255,255,255,.35)" />
+            </svg>
+            <button type="button" data-hotspot="profilname" data-hotspot-tab="instagram" class="hotspot" style="left:18%;top:14%" aria-pressed="false" aria-label="Profilname"><span></span></button>
+            <button type="button" data-hotspot="bio" data-hotspot-tab="instagram" class="hotspot" style="left:42%;top:42%" aria-pressed="false" aria-label="Bio-Text"><span></span></button>
+          </div>
+          <div data-blueprint="tattoo" hidden={mockup !== "tattoo"}>
+            <svg viewBox="0 0 360 240" class="h-auto w-full" aria-hidden="true">
+              <path d="M40,70 C90,30 250,24 330,80 C336,130 310,190 250,206 C140,230 60,190 36,140 Z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" />
+              <path d="M70,150 C140,120 230,120 300,156" fill="none" stroke="#D9381E" stroke-width="2" />
+            </svg>
+            <button type="button" data-hotspot="fineline" data-hotspot-tab="tattoo" class="hotspot" style="left:22%;top:48%" aria-pressed="false" aria-label="Fineline Handgelenk"><span></span></button>
+            <button type="button" data-hotspot="chicano" data-hotspot-tab="tattoo" class="hotspot" style="left:58%;top:40%" aria-pressed="false" aria-label="Chicano Schriftzug"><span></span></button>
+          </div>
+          <div data-blueprint="messenger" hidden={mockup !== "whatsapp"}>
+            <svg viewBox="0 0 360 240" class="h-auto w-full" aria-hidden="true">
+              <rect x="16" y="16" width="90" height="208" rx="10" fill="none" stroke="rgba(255,255,255,.35)" />
+              <rect x="120" y="28" width="220" height="28" rx="8" fill="none" stroke="rgba(255,255,255,.55)" />
+              <rect x="120" y="78" width="180" height="54" rx="12" fill="none" stroke="rgba(255,255,255,.45)" />
+            </svg>
+            <button type="button" data-hotspot="status" data-hotspot-tab="messenger" class="hotspot" style="left:48%;top:28%" aria-pressed="false" aria-label="Status-Spruch"><span></span></button>
+          </div>
+        </div>
       </div>
-      <div class="mt-4 flex max-w-full flex-wrap gap-2">
-        {
-          HOTSPOTS.map((spot) => (
-            <button type="button" data-hotspot={spot.id} data-hotspot-tab={spot.tab} class="finder-pill min-h-11 rounded-full px-3 text-sm font-semibold" aria-pressed="false">
-              {spot.label}
-            </button>
-          ))
-        }
+      <div class="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4">
+        <p class="text-sm font-semibold text-white" data-finder-tip>Wähle einen leuchtenden Punkt. Die passenden Stile erscheinen hier.</p>
+        <ul class="mt-4 grid gap-2" data-finder-results></ul>
       </div>
     </div>
   </section>
@@ -247,13 +413,40 @@ function isCurrent(href: string): boolean {
       {
         steps.map((step) => (
           <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
-            <p class="font-display text-2xl font-extrabold text-[#146C6E]">{step.n}</p>
-            <h3 class="mt-2 font-display text-lg font-bold">{step.title}</h3>
+            <div class="flex items-center gap-3">
+              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-[#146C6E]/10 text-[#146C6E]" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6">
+                  {step.n === "01" ? <path d="M4 6h14M4 11h10M4 16h8" /> : null}
+                  {step.n === "02" ? <path d="M5 16l4-9 3 6 2-3 3 6" /> : null}
+                  {step.n === "03" ? <path d="M7 11l3 3 6-7" /> : null}
+                  {step.n === "04" ? <path d="M6 15V7h7l3 3v5H6z" /> : null}
+                </svg>
+              </span>
+              <p class="font-display text-2xl font-extrabold text-[#146C6E]">{step.n}</p>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold">{step.title}</h3>
             <p class="mt-2 text-sm leading-relaxed">{step.text}</p>
           </li>
         ))
       }
     </ol>
+  </section>
+
+  <section class="mx-auto w-full min-w-0 max-w-6xl px-4 pb-12 sm:px-6" aria-labelledby="compare-title">
+    <h2 id="compare-title" class="font-display text-2xl font-bold tracking-tight">Vorher vs. Nachher</h2>
+    <div class="mt-5 grid gap-4 lg:grid-cols-3">
+      {
+        beforeAfter.map((card) => (
+          <article class="min-w-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white dark:border-white/10 dark:bg-[#112628]">
+            <p class="border-b border-[#E2E8F0] px-4 py-3 text-sm font-semibold dark:border-white/10">{card.kicker}</p>
+            <div class="grid gap-0 sm:grid-cols-2 lg:grid-cols-1">
+              <p class="sg-preview m-3 rounded-xl bg-[#F1F5F9] py-5 text-slate-500 line-through decoration-slate-400">{card.before}</p>
+              <p class="sg-preview m-3 rounded-xl bg-[#F4F1EA] py-5 text-[#0F172A] dark:bg-[#0B191A] dark:text-[#F4F1EA]">{card.after}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
   </section>
 
   <section class="mx-auto grid w-full min-w-0 max-w-6xl gap-8 px-4 pb-12 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -269,10 +462,10 @@ function isCurrent(href: string): boolean {
     </article>
     <aside class="min-w-0 space-y-4">
       <ul class="grid grid-cols-2 gap-3">
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><p class="font-display text-2xl font-extrabold text-[#146C6E]">60+</p><p class="text-sm">Stile</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><p class="font-display text-2xl font-extrabold text-[#146C6E]">100%</p><p class="text-sm">Kostenlos</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><p class="font-display text-xl font-extrabold text-[#146C6E]">ä ö ü ß</p><p class="text-sm">Umlaut-Safe</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><p class="font-display text-2xl font-extrabold text-[#146C6E]">24/7</p><p class="text-sm">Sofort im Browser</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M7 14h8M7 18h5" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">60+</p><p class="text-sm">Stile</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M9 14l3 3 7-7" fill="none" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">100%</p><p class="text-sm">Kostenlos</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><text x="4" y="19" fill="#146C6E" font-size="12" font-family="Georgia, serif">äö</text></svg><p class="font-display text-xl font-extrabold text-[#146C6E]">ä ö ü ß</p><p class="text-sm">Umlaut-Safe</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M14 8v6l4 2" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">24/7</p><p class="text-sm">Sofort im Browser</p></li>
       </ul>
       <div class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
         <p class="font-semibold">Umlaut-Probe</p>
