@@ -223,19 +223,24 @@ function initGenerator(): GeneratorApi | null {
     const value = currentText();
     const length = [...value].length;
     if (count) count.textContent = `${length} Zeichen`;
+    const emptyLabel = "Deinen Text hier eingeben...";
     cards.forEach((card) => {
       const preview = card.querySelector("[data-preview]");
       if (!preview) return;
-      const id = card.dataset.styleId ?? "";
-      if (!value) {
-        preview.textContent = "Deinen Text hier eingeben...";
-        preview.classList.add("is-empty");
-        return;
-      }
-      preview.textContent = getStyle(id).apply(value);
-      preview.classList.remove("is-empty");
+      const next = value ? getStyle(card.dataset.styleId ?? "").apply(value) : emptyLabel;
+      if (preview.textContent !== next) preview.textContent = next;
+      preview.classList.toggle("is-empty", !value);
     });
     paintMockup();
+  }
+
+  let paintFrame = 0;
+  function schedulePaint(): void {
+    if (paintFrame) return;
+    paintFrame = window.requestAnimationFrame(() => {
+      paintFrame = 0;
+      paintPreviews();
+    });
   }
 
   const tips: Record<string, string> = {
@@ -270,7 +275,7 @@ function initGenerator(): GeneratorApi | null {
     paintBlueprint(blueprintName(next));
     const tip = root.querySelector("[data-finder-tip]");
     if (tip) {
-      tip.textContent = tips[next] ?? "Wähle einen leuchtenden Punkt. Die passenden Stile erscheinen hier und in der Liste.";
+      tip.textContent = tips[next] ?? "Wähle eine Markierung. Die passenden Stile erscheinen hier und in der Liste.";
     }
     const box = root.querySelector("[data-finder-results]");
     if (!(box instanceof HTMLElement)) return;
@@ -281,10 +286,10 @@ function initGenerator(): GeneratorApi | null {
         if (next === "messenger") return item.tokens.includes("whatsapp") || item.tokens.includes("discord");
         return item.tokens.includes(next);
       })
-      .slice(0, 6);
+      .slice(0, 4);
     for (const item of matches) {
       const row = document.createElement("li");
-      row.className = "finder-row rounded-xl bg-white/10 px-2 py-1";
+      row.className = "finder-row rounded-lg border border-[#272A30] bg-[#0D0E10] px-2 py-1";
       const name = document.createElement("span");
       name.className = "min-w-0 truncate text-sm font-semibold";
       name.textContent = item.name;
@@ -302,13 +307,21 @@ function initGenerator(): GeneratorApi | null {
     }
   }
 
+  let query = "";
+
+  function cardVisible(card: HTMLElement, next: string): boolean {
+    const tokens = (card.dataset.tokens ?? "").split(/\s+/);
+    const id = card.dataset.styleId ?? "";
+    const name = card.querySelector("h3")?.textContent?.toLocaleLowerCase("de") ?? "";
+    const tokenOk = next === "alle" || tokens.includes(next) || (next === "favoriten" && favs.includes(id));
+    return tokenOk && (query === "" || name.includes(query));
+  }
+
   function show(next: string): void {
     token = next;
     let shown = 0;
     cards.forEach((card) => {
-      const tokens = (card.dataset.tokens ?? "").split(/\s+/);
-      const id = card.dataset.styleId ?? "";
-      const match = next === "alle" || tokens.includes(next) || (next === "favoriten" && favs.includes(id));
+      const match = cardVisible(card, next);
       card.hidden = !match;
       if (match) shown += 1;
     });
@@ -322,6 +335,10 @@ function initGenerator(): GeneratorApi | null {
       if (!(pill instanceof HTMLButtonElement)) return;
       pill.setAttribute("aria-pressed", pill.dataset.hotspot === next ? "true" : "false");
     });
+    const favToggle = root.querySelector("[data-fav-only]");
+    if (favToggle instanceof HTMLButtonElement) {
+      favToggle.setAttribute("aria-pressed", next === "favoriten" ? "true" : "false");
+    }
     root.querySelectorAll("[data-finder-tab]").forEach((tab) => {
       if (!(tab instanceof HTMLButtonElement)) return;
       const id = tab.dataset.finderTab ?? "";
@@ -358,19 +375,37 @@ function initGenerator(): GeneratorApi | null {
     });
   });
 
-  const previewSizes = ["sm", "md", "lg"] as const;
-  let previewSize = 1;
   const grid = document.getElementById("schriftarten");
-  const applyPreviewSize = (): void => {
-    if (grid) grid.dataset.previewSize = previewSizes[previewSize] ?? "md";
-  };
-  root.querySelector("[data-preview-size='down']")?.addEventListener("click", () => {
-    previewSize = Math.max(0, previewSize - 1);
-    applyPreviewSize();
+  root.querySelectorAll("[data-size-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!(button instanceof HTMLButtonElement) || !grid) return;
+      const step = button.dataset.sizeStep ?? "md";
+      grid.dataset.previewSize = step;
+      root.querySelectorAll("[data-size-step]").forEach((other) => {
+        if (other instanceof HTMLButtonElement) other.setAttribute("aria-pressed", other === button ? "true" : "false");
+      });
+    });
   });
-  root.querySelector("[data-preview-size='up']")?.addEventListener("click", () => {
-    previewSize = Math.min(previewSizes.length - 1, previewSize + 1);
-    applyPreviewSize();
+  root.querySelectorAll("[data-sample]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!(button instanceof HTMLButtonElement)) return;
+      input.value = button.dataset.sample ?? "";
+      paintPreviews();
+    });
+  });
+  const search = root.querySelector("[data-style-search]");
+  if (search instanceof HTMLInputElement) {
+    search.addEventListener("input", () => {
+      query = search.value.trim().toLocaleLowerCase("de");
+      show(token);
+    });
+  }
+  const favOnly = root.querySelector("[data-fav-only]");
+  favOnly?.addEventListener("click", () => {
+    if (!(favOnly instanceof HTMLButtonElement)) return;
+    const next = token === "favoriten" ? root.dataset.preset || "alle" : "favoriten";
+    favOnly.setAttribute("aria-pressed", next === "favoriten" ? "true" : "false");
+    show(next);
   });
 
   cards.forEach((card) => {
@@ -417,7 +452,7 @@ function initGenerator(): GeneratorApi | null {
     });
   });
 
-  input.addEventListener("input", paintPreviews);
+  input.addEventListener("input", schedulePaint);
   const clear = root.querySelector("[data-clear]");
   clear?.addEventListener("click", () => {
     input.value = "";

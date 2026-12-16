@@ -16,7 +16,7 @@ function parts(items: Inline[]) {
   {
     blocks.map((block) => {
       if (block.type === "h3") {
-        return <h3 class="pt-2 font-display text-xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8F5F0]">{block.text}</h3>;
+        return <h3 class="pt-2 font-display text-xl font-bold tracking-tight text-[#111214] dark:text-[#F7F7F5]">{block.text}</h3>;
       }
       if (block.type === "p") {
         return (
@@ -25,7 +25,7 @@ function parts(items: Inline[]) {
               typeof part === "string" ? (
                 part
               ) : (
-                <a href={part.href} class="font-semibold text-[#146C6E] underline" rel="noopener noreferrer" target="_blank">
+                <a href={part.href} class="font-semibold text-[#111214] dark:text-[#F7F7F5] underline" rel="noopener noreferrer" target="_blank">
                   {part.a}
                 </a>
               ),
