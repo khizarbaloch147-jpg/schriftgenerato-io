@@ -275,7 +275,7 @@ function initGenerator(): GeneratorApi | null {
     paintBlueprint(blueprintName(next));
     const tip = root.querySelector("[data-finder-tip]");
     if (tip) {
-      tip.textContent = tips[next] ?? "Wähle einen leuchtenden Punkt. Die passenden Stile erscheinen hier und in der Liste.";
+      tip.textContent = tips[next] ?? "Wähle eine Markierung. Die passenden Stile erscheinen hier und in der Liste.";
     }
     const box = root.querySelector("[data-finder-results]");
     if (!(box instanceof HTMLElement)) return;
@@ -289,7 +289,7 @@ function initGenerator(): GeneratorApi | null {
       .slice(0, 4);
     for (const item of matches) {
       const row = document.createElement("li");
-      row.className = "finder-row rounded-xl bg-white/10 px-2 py-1";
+      row.className = "finder-row rounded-lg border border-[#272A30] bg-[#0D0E10] px-2 py-1";
       const name = document.createElement("span");
       name.className = "min-w-0 truncate text-sm font-semibold";
       name.textContent = item.name;

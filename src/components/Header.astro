@@ -17,21 +17,21 @@ function current(href: string): boolean {
 </a>
 
 <div class="sticky top-0 z-40">
-  <div class="h-9 overflow-hidden bg-[#0F3D3E] text-white">
+  <div class="h-9 overflow-hidden border-b border-[#272A30] bg-[#111214] text-white">
     <div class="mx-auto flex h-9 w-full min-w-0 max-w-6xl items-center gap-3 overflow-x-auto px-4 text-[11px] font-medium whitespace-nowrap sm:justify-center sm:px-6 sm:text-xs">
       <span>100% Kostenlos &amp; Ohne Anmeldung</span>
-      <span class="text-[#7dbebe]" aria-hidden="true">·</span>
-      <span>60+ Unicode-Schriftarten</span>
-      <span class="text-[#7dbebe]" aria-hidden="true">·</span>
+      <span class="text-[#71717A]" aria-hidden="true">·</span>
+      <span>72 Unicode-Schriftarten</span>
+      <span class="text-[#71717A]" aria-hidden="true">·</span>
       <span>Volle Umlaut-Unterstützung (ä, ö, ü, ß)</span>
     </div>
   </div>
 
-  <header class="relative border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-white/10 dark:bg-[#0B191A]/90">
+  <header class="relative border-b border-[#E4E4E0] bg-white dark:border-[#272A30] dark:bg-[#0D0E10]">
     <div class="mx-auto flex h-14 w-full min-w-0 max-w-6xl items-center gap-2 px-4 sm:px-6">
       <a href="/" class="flex min-w-0 items-center gap-2">
-        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#0F3D3E] font-display text-sm font-bold text-white" aria-hidden="true">Aa</span>
-        <span class="truncate font-display text-[15px] font-extrabold tracking-tight text-[#0F172A] sm:text-base dark:text-white">schriftgenerato.io</span>
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#111214] font-display text-sm font-bold text-white" aria-hidden="true">Aa</span>
+        <span class="truncate font-display text-[15px] font-extrabold tracking-tight text-[#111214] sm:text-base dark:text-[#F7F7F5]">schriftgenerato.io</span>
       </a>
 
       <nav class="ml-4 hidden items-center gap-1 lg:flex" aria-label="Hauptnavigation">
@@ -40,12 +40,12 @@ function current(href: string): boolean {
             Schriftstile
           </button>
           <div id="menu-stile" class="mega absolute left-0 top-full z-50 w-[min(34rem,calc(100vw-2rem))] pt-2">
-            <div class="grid grid-cols-2 gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-lg dark:border-white/10 dark:bg-[#112628]">
+            <div class="grid grid-cols-2 gap-1 rounded-2xl border border-[#E4E4E0] bg-white p-3 shadow-sm dark:border-[#272A30] dark:bg-[#16181C]">
               {
                 styleLinks.map((link) => (
-                  <a href={link.href} aria-current={current(link.href) ? "page" : undefined} class="rounded-xl px-3 py-2 hover:bg-[#FAF9F6] dark:hover:bg-white/5">
+                  <a href={link.href} aria-current={current(link.href) ? "page" : undefined} class="rounded-xl px-3 py-2 hover:bg-[#F7F7F5] dark:hover:bg-[#16181C]">
                     <span class="block text-sm font-semibold">{link.label}</span>
-                    <span class="block text-xs leading-snug text-slate-500 dark:text-slate-300">{link.text}</span>
+                    <span class="block text-xs leading-snug text-[#71717A] dark:text-[#A1A1AA]">{link.text}</span>
                   </a>
                 ))
               }
@@ -57,12 +57,12 @@ function current(href: string): boolean {
             Plattformen
           </button>
           <div id="menu-plattformen" class="mega absolute left-0 top-full z-50 w-[min(34rem,calc(100vw-2rem))] pt-2">
-            <div class="grid grid-cols-1 gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-lg dark:border-white/10 dark:bg-[#112628]">
+            <div class="grid grid-cols-1 gap-1 rounded-2xl border border-[#E4E4E0] bg-white p-3 shadow-sm dark:border-[#272A30] dark:bg-[#16181C]">
               {
                 platformLinks.map((link) => (
-                  <a href={link.href} aria-current={current(link.href) ? "page" : undefined} class="rounded-xl px-3 py-2 hover:bg-[#FAF9F6] dark:hover:bg-white/5">
+                  <a href={link.href} aria-current={current(link.href) ? "page" : undefined} class="rounded-xl px-3 py-2 hover:bg-[#F7F7F5] dark:hover:bg-[#16181C]">
                     <span class="block text-sm font-semibold">{link.label}</span>
-                    <span class="block text-xs leading-snug text-slate-500 dark:text-slate-300">{link.text}</span>
+                    <span class="block text-xs leading-snug text-[#71717A] dark:text-[#A1A1AA]">{link.text}</span>
                   </a>
                 ))
               }
@@ -74,12 +74,12 @@ function current(href: string): boolean {
             Ratgeber &amp; FAQ
           </button>
           <div id="menu-anleitung" class="mega absolute right-0 top-full z-50 w-[min(28rem,calc(100vw-2rem))] pt-2">
-            <div class="grid grid-cols-1 gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-3 shadow-lg dark:border-white/10 dark:bg-[#112628]">
+            <div class="grid grid-cols-1 gap-1 rounded-2xl border border-[#E4E4E0] bg-white p-3 shadow-sm dark:border-[#272A30] dark:bg-[#16181C]">
               {
                 guides.map((link) => (
-                  <a href={link.href} class="rounded-xl px-3 py-2 hover:bg-[#FAF9F6] dark:hover:bg-white/5">
+                  <a href={link.href} class="rounded-xl px-3 py-2 hover:bg-[#F7F7F5] dark:hover:bg-[#16181C]">
                     <span class="block text-sm font-semibold">{link.label}</span>
-                    <span class="block text-xs leading-snug text-slate-500 dark:text-slate-300">{link.text}</span>
+                    <span class="block text-xs leading-snug text-[#71717A] dark:text-[#A1A1AA]">{link.text}</span>
                   </a>
                 ))
               }
@@ -89,12 +89,12 @@ function current(href: string): boolean {
       </nav>
 
       <div class="ml-auto hidden items-center gap-2 lg:flex">
-        <button type="button" data-favorites-jump class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E2E8F0] px-3 text-sm font-semibold dark:border-white/15">
+        <button type="button" data-favorites-jump class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4E4E0] px-3 text-sm font-semibold dark:border-[#272A30]">
           <span aria-hidden="true">☆</span>
           <span>Favoriten</span>
-          <span data-fav-count class="rounded-full bg-[#146C6E] px-2 py-0.5 text-xs text-white">0</span>
+          <span data-fav-count class="rounded-full bg-[#111214] dark:bg-[#F7F7F5] dark:text-[#111214] px-2 py-0.5 text-xs text-white">0</span>
         </button>
-        <button type="button" data-theme-toggle class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] dark:border-white/15" aria-pressed="false" aria-label="Darstellung wechseln">
+        <button type="button" data-theme-toggle class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E4E4E0] dark:border-[#272A30]" aria-pressed="false" aria-label="Darstellung wechseln">
           <span class="dark:hidden" aria-hidden="true">☾</span>
           <span class="hidden dark:inline" aria-hidden="true">☀</span>
         </button>
@@ -102,7 +102,7 @@ function current(href: string): boolean {
 
       <button
         type="button"
-        class="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E2E8F0] lg:hidden dark:border-white/15"
+        class="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#E4E4E0] lg:hidden dark:border-[#272A30]"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="mobile-drawer"
@@ -114,19 +114,19 @@ function current(href: string): boolean {
       </button>
     </div>
 
-    <div id="mobile-drawer" data-menu-drawer hidden class="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-[#E2E8F0] bg-white px-4 py-4 dark:border-white/10 dark:bg-[#112628] lg:hidden">
+    <div id="mobile-drawer" data-menu-drawer hidden class="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-[#E4E4E0] bg-white px-4 py-4 dark:border-[#272A30] dark:bg-[#16181C] lg:hidden">
       <div class="mb-3 flex flex-wrap gap-2">
-        <button type="button" data-favorites-jump class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E2E8F0] px-3 text-sm font-semibold dark:border-white/15">
+        <button type="button" data-favorites-jump class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4E4E0] px-3 text-sm font-semibold dark:border-[#272A30]">
           <span aria-hidden="true">☆</span>
           Favoriten
-          <span data-fav-count class="rounded-full bg-[#146C6E] px-2 py-0.5 text-xs text-white">0</span>
+          <span data-fav-count class="rounded-full bg-[#111214] dark:bg-[#F7F7F5] dark:text-[#111214] px-2 py-0.5 text-xs text-white">0</span>
         </button>
-        <button type="button" data-theme-toggle class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E2E8F0] px-3 text-sm font-semibold dark:border-white/15" aria-pressed="false" aria-label="Darstellung wechseln">
+        <button type="button" data-theme-toggle class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E4E4E0] px-3 text-sm font-semibold dark:border-[#272A30]" aria-pressed="false" aria-label="Darstellung wechseln">
           <span class="dark:hidden">Dunkel</span>
           <span class="hidden dark:inline">Hell</span>
         </button>
       </div>
-      <details class="border-t border-[#E2E8F0] dark:border-white/10">
+      <details class="border-t border-[#E4E4E0] dark:border-[#272A30]">
         <summary class="flex min-h-11 cursor-pointer items-center font-semibold">Schriftstile</summary>
         <div class="grid gap-1 pb-3">
           {styleLinks.map((link) => (
@@ -134,7 +134,7 @@ function current(href: string): boolean {
           ))}
         </div>
       </details>
-      <details class="border-t border-[#E2E8F0] dark:border-white/10">
+      <details class="border-t border-[#E4E4E0] dark:border-[#272A30]">
         <summary class="flex min-h-11 cursor-pointer items-center font-semibold">Plattformen</summary>
         <div class="grid gap-1 pb-3">
           {platformLinks.map((link) => (
@@ -142,7 +142,7 @@ function current(href: string): boolean {
           ))}
         </div>
       </details>
-      <details class="border-t border-b border-[#E2E8F0] dark:border-white/10">
+      <details class="border-t border-b border-[#E4E4E0] dark:border-[#272A30]">
         <summary class="flex min-h-11 cursor-pointer items-center font-semibold">Ratgeber &amp; FAQ</summary>
         <div class="grid gap-1 pb-3">
           {guides.map((link) => (

@@ -1,4 +1,4 @@
-export const DEFAULT_TEXT = "Deine Wunschschrift ✨";
+export const DEFAULT_TEXT = "Deine Wunschschrift";
 export const PROBE_TEXT = "Schöne Grüße";
 
 export interface StyleDef {

@@ -52,7 +52,7 @@ const beforeAfter = [
   {
     kicker: "Instagram Bio",
     before: "Kaffee, Bücher, Berlin",
-    after: `${getStyle("schreibschrift").apply("Kaffee")} ✦ ${getStyle("schreibschrift").apply("Bücher")} ✦ ${getStyle("schreibschrift").apply("Berlin")}`,
+    after: `${getStyle("schreibschrift").apply("Kaffee")} · ${getStyle("schreibschrift").apply("Bücher")} · ${getStyle("schreibschrift").apply("Berlin")}`,
   },
   {
     kicker: "Tattoo Spruch",
@@ -82,20 +82,20 @@ function isCurrent(href: string): boolean {
   data-selected={selected.id}
   data-mockup={mockup}
 >
-  <section class="hero-glow mx-auto w-full min-w-0 max-w-6xl px-4 pb-8 pt-6 sm:px-6">
+  <section class="mx-auto w-full min-w-0 max-w-6xl px-4 pb-8 pt-6 sm:px-6">
     {page.slug ? (
-      <nav aria-label="Brotkrumen" class="mb-3 text-sm text-slate-600 dark:text-slate-300">
-        <a href="/" class="font-semibold text-[#146C6E]">Start</a>
+      <nav aria-label="Brotkrumen" class="mb-3 text-sm text-[#71717A]">
+        <a href="/" class="font-semibold text-[#111214] underline dark:text-[#F7F7F5]">Start</a>
         <span aria-hidden="true"> / </span>
         <span>{page.crumb}</span>
       </nav>
     ) : null}
     <div class="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:items-start">
       <div class="min-w-0">
-        <p class="inline-flex max-w-full items-center rounded-full border border-[#146C6E]/25 bg-[#146C6E]/5 px-3 py-1 text-xs font-semibold text-[#0F3D3E] dark:text-[#d7f3f3]">✦ Echtzeit Unicode-Typografie · Deutsch-optimiert</p>
-        {page.eyebrow ? <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-[#146C6E]">{page.eyebrow}</p> : null}
-        <h1 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-white">{page.h1}</h1>
-        <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-[#112628]">
+        <p class="inline-flex max-w-full items-center rounded-full border border-[#E4E4E0] bg-white px-3 py-1 text-xs font-semibold tracking-wide text-[#3F3F46] dark:border-[#272A30] dark:bg-[#16181C] dark:text-[#D4D4D8]">Kostenloser Unicode-Schriftgenerator · 72 Stile</p>
+        {page.slug && page.eyebrow ? <p class="mt-3 text-sm font-semibold uppercase tracking-wide text-[#71717A]">{page.eyebrow}</p> : null}
+        <h1 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#111214] sm:text-4xl lg:text-5xl dark:text-[#F7F7F5]">{page.h1}</h1>
+        <div class="mt-5 rounded-2xl border border-[#E4E4E0] bg-white p-4 shadow-sm dark:border-[#272A30] dark:bg-[#16181C]">
           <div class="flex items-start gap-2">
             <label class="min-w-0 flex-1">
               <span class="sr-only">Dein Text</span>
@@ -103,20 +103,20 @@ function isCurrent(href: string): boolean {
                 data-input
                 rows="2"
                 lang="de"
-                class="min-h-[64px] w-full min-w-0 resize-y rounded-xl border border-slate-200 bg-[#FAF9F6] px-3 py-3 text-[18px] leading-normal text-[#0F172A] dark:border-white/15 dark:bg-[#0B191A] dark:text-[#F4F1EA]"
+                class="min-h-[64px] w-full min-w-0 resize-y rounded-xl border border-[#E4E4E0] bg-[#F7F7F5] px-3 py-3 text-[18px] leading-normal text-[#111214] dark:border-[#272A30] dark:bg-[#0D0E10] dark:text-[#F7F7F5]"
                 placeholder="Deinen Text hier eingeben..."
               >{DEFAULT_TEXT}</textarea>
             </label>
-            <button type="button" data-clear class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold dark:border-white/15 dark:bg-[#0B191A]">
+            <button type="button" data-clear class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E0] bg-white px-3 text-sm font-semibold dark:border-[#272A30] dark:bg-[#0D0E10]">
               Löschen
             </button>
           </div>
           <div class="mt-3 flex max-w-full gap-2 overflow-x-auto pb-1" aria-label="Beispieltexte">
             <button type="button" data-sample="Schöne Grüße" class="pill min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold">Schöne Grüße</button>
-            <button type="button" data-sample="Insta Bio ✨" class="pill min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold">Insta Bio ✨</button>
+            <button type="button" data-sample="Insta Bio" class="pill min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold">Insta Bio</button>
             <button type="button" data-sample="Für immer 2026" class="pill min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold">Für immer 2026</button>
           </div>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-300" data-count>{charCount} Zeichen</p>
+          <p class="mt-2 text-sm text-[#3F3F46] dark:text-[#A1A1AA]" data-count>{charCount} Zeichen</p>
           <div class="mt-3 flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Schriftstile filtern">
             {
               heroFilters.map((filter) => (
@@ -132,49 +132,49 @@ function isCurrent(href: string): boolean {
             }
           </div>
         </div>
-        <p class="mt-3 text-sm font-semibold text-[#146C6E]" data-filter-label></p>
+        <p class="mt-3 text-sm font-semibold text-[#3F3F46] dark:text-[#A1A1AA]" data-filter-label></p>
         <ul class="mt-4 flex max-w-full flex-wrap gap-2 text-sm">
-          <li class="rounded-full border border-[#E2E8F0] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#112628]">✓ Sofort kopierbar</li>
-          <li class="rounded-full border border-[#E2E8F0] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#112628]">✓ Ohne App</li>
-          <li class="rounded-full border border-[#E2E8F0] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#112628]">✓ ä ö ü ß Ready</li>
-          <li class="rounded-full border border-[#E2E8F0] bg-white px-3 py-2 dark:border-white/10 dark:bg-[#112628]">✓ 100% Kostenlos</li>
+          <li class="rounded-full border border-[#E4E4E0] bg-white px-3 py-2 dark:border-[#272A30] dark:bg-[#16181C]">✓ Sofort kopierbar</li>
+          <li class="rounded-full border border-[#E4E4E0] bg-white px-3 py-2 dark:border-[#272A30] dark:bg-[#16181C]">✓ Ohne App</li>
+          <li class="rounded-full border border-[#E4E4E0] bg-white px-3 py-2 dark:border-[#272A30] dark:bg-[#16181C]">✓ ä ö ü ß Ready</li>
+          <li class="rounded-full border border-[#E4E4E0] bg-white px-3 py-2 dark:border-[#272A30] dark:bg-[#16181C]">✓ 100% Kostenlos</li>
         </ul>
       </div>
 
       <div id="live-showcase" class="relative min-w-0 scroll-mt-28 lg:sticky lg:top-28">
-        <div class="device-stage relative min-w-0 rounded-3xl bg-[#0F3D3E] p-4 text-white shadow-2xl sm:p-5">
+        <div class="device-stage relative min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 text-[#111214] shadow-sm sm:p-5 dark:border-[#272A30] dark:bg-[#16181C] dark:text-[#F7F7F5]">
           <div class="mb-3 flex flex-wrap gap-2">
-            <span class="glass-pill inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[11px] font-semibold">60+ Stile · 0ms Latenz</span>
-            <span class="glass-pill inline-flex min-h-8 items-center rounded-full px-3 py-1 text-[11px] font-semibold">Umlaut-Safe ä ö ü ß</span>
+            <span class="inline-flex min-h-8 items-center rounded-full border border-[#E4E4E0] bg-[#F7F7F5] px-3 py-1 text-[11px] font-semibold text-[#3F3F46] dark:border-[#272A30] dark:bg-[#0D0E10] dark:text-[#D4D4D8]">72 Stile</span>
+            <span class="inline-flex min-h-8 items-center rounded-full border border-[#E4E4E0] bg-[#F7F7F5] px-3 py-1 text-[11px] font-semibold text-[#3F3F46] dark:border-[#272A30] dark:bg-[#0D0E10] dark:text-[#D4D4D8]">Umlaute ä, ö, ü, ß</span>
           </div>
           <div role="tablist" aria-label="Live-Vorschau" class="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <button type="button" role="tab" data-mockup-tab="instagram" class="mock-tab min-h-11 rounded-xl border border-white/20 px-2 text-xs font-semibold leading-tight text-white" aria-selected={mockup === "instagram" ? "true" : "false"}>Instagram</button>
-            <button type="button" role="tab" data-mockup-tab="tattoo" class="mock-tab min-h-11 rounded-xl border border-white/20 px-2 text-xs font-semibold leading-tight text-white" aria-selected={mockup === "tattoo" ? "true" : "false"}>Tattoo</button>
-            <button type="button" role="tab" data-mockup-tab="whatsapp" class="mock-tab min-h-11 rounded-xl border border-white/20 px-2 text-xs font-semibold leading-tight text-white" aria-selected={mockup === "whatsapp" ? "true" : "false"}>WhatsApp</button>
+            <button type="button" role="tab" data-mockup-tab="instagram" class="mock-tab min-h-11 rounded-lg px-2 text-xs font-semibold leading-tight" aria-selected={mockup === "instagram" ? "true" : "false"}>Instagram Profil</button>
+            <button type="button" role="tab" data-mockup-tab="tattoo" class="mock-tab min-h-11 rounded-lg px-2 text-xs font-semibold leading-tight" aria-selected={mockup === "tattoo" ? "true" : "false"}>Tattoo Vorlage</button>
+            <button type="button" role="tab" data-mockup-tab="whatsapp" class="mock-tab min-h-11 rounded-lg px-2 text-xs font-semibold leading-tight" aria-selected={mockup === "whatsapp" ? "true" : "false"}>WhatsApp &amp; Discord</button>
           </div>
 
           <div data-mockup-panel="instagram" hidden={mockup !== "instagram"}>
             <div class="phone-shell mx-auto w-full max-w-[280px] p-1.5">
                 <div class="phone-screen">
-                <div class="flex items-center justify-between px-4 pt-2 text-[10px] font-semibold text-[#0F172A]" aria-hidden="true"><span>9:41</span><span>5G</span></div>
+                <div class="flex items-center justify-between px-4 pt-2 text-[10px] font-semibold text-[#111214]" aria-hidden="true"><span>9:41</span><span>5G</span></div>
                 <div class="mx-auto mt-1 h-1.5 w-16 rounded-full bg-[#141414]" aria-hidden="true"></div>
                 <div class="flex items-center gap-3 px-3 pb-2 pt-3">
                   <div class="story-ring shrink-0" aria-hidden="true">
-                    <div class="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-[#146C6E] to-[#D9381E] text-xs font-bold text-white">LV</div>
+                    <div class="grid h-12 w-12 place-items-center rounded-full bg-[#111214] text-xs font-bold text-white">LV</div>
                   </div>
                   <div class="min-w-0">
                     <p class="flex min-w-0 items-center gap-1 text-sm font-semibold">
                       <span class="truncate">@dein.profil</span>
                       <svg width="14" height="14" viewBox="0 0 14 14" aria-label="Verifiziert"><circle cx="7" cy="7" r="7" fill="#0095F6"/><path d="M4 7.2 6 9.1 10 4.8" fill="none" stroke="#fff" stroke-width="1.4"/></svg>
                     </p>
-                    <p class="truncate text-xs text-slate-500">Profil</p>
+                    <p class="truncate text-xs text-[#71717A]">Profil</p>
                   </div>
                 </div>
-                <p class="px-3 text-[11px] text-slate-600"><strong class="text-[#0F172A]">128</strong> Beiträge · <strong class="text-[#0F172A]">14,2K</strong> Follower</p>
+                <p class="px-3 text-[11px] text-[#3F3F46]"><strong class="text-[#111214]">128</strong> Beiträge · <strong class="text-[#111214]">14,2K</strong> Follower</p>
                 <div class="flex gap-3 overflow-x-auto px-3 py-2" aria-hidden="true">
-                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">✦</span></span>
-                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">♡</span></span>
-                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#FAF9F6] text-sm">❀</span></span>
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#F7F7F5] text-[11px] font-semibold text-[#111214]">01</span></span>
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#F7F7F5] text-[11px] font-semibold text-[#111214]">02</span></span>
+                  <span class="story-ring"><span class="grid h-9 w-9 place-items-center rounded-full bg-[#F7F7F5] text-[11px] font-semibold text-[#111214]">03</span></span>
                 </div>
                 <p class="ig-bio sg-preview px-3 pb-4" data-mockup-text>{initial}</p>
               </div>
@@ -183,9 +183,9 @@ function isCurrent(href: string): boolean {
 
           <div data-mockup-panel="tattoo" hidden={mockup !== "tattoo"}>
             <div class="mb-2 flex flex-wrap items-center gap-2">
-              <button type="button" data-skin="light" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#f3d2b5] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="true">Hell</button>
-              <button type="button" data-skin="mid" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#c48a5a] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="false">Mittel</button>
-              <button type="button" data-skin="dark" class="skin-swatch min-h-11 rounded-full border border-[#E2E8F0] bg-[#6b3e2e] px-3 text-sm font-semibold text-[#f8f1ea]" aria-pressed="false">Dunkel</button>
+              <button type="button" data-skin="light" class="skin-swatch min-h-11 rounded-full border border-[#E4E4E0] bg-[#f3d2b5] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="true">Hell</button>
+              <button type="button" data-skin="mid" class="skin-swatch min-h-11 rounded-full border border-[#E4E4E0] bg-[#c48a5a] px-3 text-sm font-semibold text-[#2a211c]" aria-pressed="false">Mittel</button>
+              <button type="button" data-skin="dark" class="skin-swatch min-h-11 rounded-full border border-[#E4E4E0] bg-[#6b3e2e] px-3 text-sm font-semibold text-[#f8f1ea]" aria-pressed="false">Dunkel</button>
             </div>
             <label class="mb-2 block text-sm font-semibold">
               Schriftgröße <span data-size-label>28 px</span>
@@ -204,7 +204,7 @@ function isCurrent(href: string): boolean {
                 <textPath href="#ink-curve" startOffset="50%" text-anchor="middle" data-mockup-text>{initial}</textPath>
               </text>
             </svg>
-            <p class="mt-1 text-xs text-slate-500">Vorlage, keine Schablone</p>
+            <p class="mt-1 text-xs text-[#71717A]">Vorlage, keine Schablone</p>
           </div>
 
           <div data-mockup-panel="whatsapp" hidden={mockup !== "whatsapp"}>
@@ -228,7 +228,7 @@ function isCurrent(href: string): boolean {
     </div>
   </section>
 
-  <div class="ticker-wrap overflow-hidden border-y border-[#E2E8F0] bg-white dark:border-white/10 dark:bg-[#112628]">
+  <div class="ticker-wrap overflow-hidden border-y border-[#E4E4E0] bg-white dark:border-[#272A30] dark:bg-[#16181C]">
     <p class="ticker-static px-4 py-3 text-center text-sm font-semibold leading-relaxed">{ticker.join(" · ")}</p>
     <div class="ticker-track w-max" aria-hidden="true">
       <p class="px-4 py-3 text-sm font-semibold">{ticker.join(" · ")} ·</p>
@@ -239,31 +239,31 @@ function isCurrent(href: string): boolean {
   <section class="mx-auto w-full min-w-0 max-w-6xl px-4 py-16 sm:px-6 md:py-20" aria-labelledby="specimen-title">
     <h2 id="specimen-title" class="font-display text-2xl font-bold tracking-tight">Schriftproben</h2>
     <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12">
-      <a href="/schreibschrift-generator/" class="relative min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 md:col-span-7 dark:border-white/10 dark:bg-[#112628]">
-        <p class="pointer-events-none absolute -right-2 top-2 max-w-full text-5xl leading-none text-[#146C6E]/15 sm:text-6xl" aria-hidden="true">{specimens.script}</p>
+      <a href="/schreibschrift-generator/" class="relative min-w-0 overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white p-6 shadow-sm md:col-span-7 dark:border-[#272A30] dark:bg-[#16181C]">
+        <p class="pointer-events-none absolute -right-2 top-2 max-w-full text-5xl leading-none text-[#111214]/10 sm:text-6xl dark:text-white/10" aria-hidden="true">{specimens.script}</p>
         <h3 class="relative font-display text-2xl font-extrabold tracking-tight">Schreibschrift &amp; Kalligraphie</h3>
-        <p class="relative mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">Schnörkel, die in der Bio und auf der Haut lesbar bleiben. Umlaute werden mitgesetzt.</p>
-        <p class="relative mt-4 text-2xl leading-relaxed">{specimens.script}</p>
-        <p class="relative mt-4 text-sm font-semibold text-[#D9381E]">Zum Schreibschrift-Generator</p>
+        <p class="relative mt-2 max-w-md text-sm leading-relaxed text-[#3F3F46] dark:text-[#A1A1AA]">Schnörkel, die in der Bio und auf der Haut lesbar bleiben. Umlaute werden mitgesetzt.</p>
+        <p class="relative mt-4 border-t border-[#E4E4E0] pt-4 text-2xl leading-relaxed dark:border-[#272A30]">{specimens.script}</p>
+        <p class="relative mt-4 text-sm font-semibold text-[#0047FF]">Zum Schreibschrift-Generator</p>
       </a>
-      <a href="/altdeutsch-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-3xl bg-[#0F3D3E] p-6 text-white md:col-span-5">
+      <a href="/altdeutsch-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-2xl border border-[#111214] bg-[#111214] p-6 text-white shadow-sm md:col-span-5">
         <p class="pointer-events-none absolute right-3 top-4 text-5xl text-white/10" aria-hidden="true">{specimens.fraktur}</p>
-        <h3 class="relative font-display text-2xl font-extrabold tracking-tight">Altdeutsch &amp; Fraktur</h3>
+        <h3 class="relative font-display text-2xl font-extrabold tracking-tight text-white">Altdeutsch &amp; Fraktur</h3>
         <p class="relative mt-2 text-sm leading-relaxed text-white/75">Gebrochene Schrift für kurze Namen, Daten und ruhige Schriftzüge.</p>
-        <p class="relative mt-4 text-3xl leading-relaxed">{specimens.fraktur}</p>
-        <p class="relative mt-4 text-sm font-semibold text-[#F3B7AE]">Zum Altdeutsch-Generator</p>
+        <p class="relative mt-4 border-t border-white/15 pt-4 text-3xl leading-relaxed">{specimens.fraktur}</p>
+        <p class="relative mt-4 text-sm font-semibold text-white underline">Zum Altdeutsch-Generator</p>
       </a>
-      <a href="/symbole-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-3xl border border-[#D9381E]/20 bg-[#D9381E]/5 p-6 md:col-span-5 dark:bg-[#D9381E]/10">
+      <a href="/symbole-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white p-6 shadow-sm md:col-span-5 dark:border-[#272A30] dark:bg-[#16181C]">
         <h3 class="font-display text-2xl font-extrabold tracking-tight">Symbole, Herzen &amp; Rahmen</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Trenner und Ornamente, die du zusammen mit dem Text kopierst.</p>
-        <p class="mt-4 text-2xl leading-relaxed">── ⋆⋅☆⋅⋆ ──</p>
-        <p class="mt-4 text-sm font-semibold text-[#D9381E]">Zum Symbole-Generator</p>
+        <p class="mt-2 text-sm leading-relaxed text-[#3F3F46] dark:text-[#A1A1AA]">Trenner und Ornamente, die du zusammen mit dem Text kopierst.</p>
+        <p class="mt-4 border-t border-[#E4E4E0] pt-4 text-2xl leading-relaxed dark:border-[#272A30]">── ⋆⋅☆⋅⋆ ──</p>
+        <p class="mt-4 text-sm font-semibold text-[#0047FF]">Zum Symbole-Generator</p>
       </a>
-      <a href="/tattoo-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-[radial-gradient(rgba(15,61,62,0.16)_1px,transparent_1px)] bg-[size:14px_14px] bg-white p-6 md:col-span-7 dark:border-white/10 dark:bg-[#112628]">
+      <a href="/tattoo-schriftgenerator/" class="relative min-w-0 overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white p-6 shadow-sm md:col-span-7 dark:border-[#272A30] dark:bg-[#16181C]">
         <h3 class="font-display text-2xl font-extrabold tracking-tight">Tattoo &amp; Fineline Vorlagen</h3>
-        <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">Daten und Schriftzüge zuerst auf dem Studio-Raster prüfen.</p>
-        <p class="mt-4 font-display text-3xl tracking-tight">XIV.VII.MMXXVI</p>
-        <p class="mt-4 text-sm font-semibold text-[#D9381E]">Zum Tattoo-Generator</p>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-[#3F3F46] dark:text-[#A1A1AA]">Daten und Schriftzüge zuerst auf dem Studio-Raster prüfen.</p>
+        <p class="mt-4 border-t border-[#E4E4E0] pt-4 font-display text-3xl tracking-tight dark:border-[#272A30]">XIV.VII.MMXXVI</p>
+        <p class="mt-4 text-sm font-semibold text-[#0047FF]">Zum Tattoo-Generator</p>
       </a>
     </div>
   </section>
@@ -272,7 +272,7 @@ function isCurrent(href: string): boolean {
     <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
       <h2 class="font-display text-2xl font-bold tracking-tight">Schriftarten</h2>
       <div class="flex w-full min-w-0 flex-wrap items-center gap-2 md:w-auto">
-        <p class="text-sm text-slate-600 dark:text-slate-300" data-visible-count>{visibleCount} Stile</p>
+        <p class="text-sm text-[#3F3F46] dark:text-[#A1A1AA]" data-visible-count>{visibleCount} Stile</p>
         <div class="flex gap-1" role="group" aria-label="Schriftgröße">
           <button type="button" data-size-step="sm" class="btn-ghost px-3 text-sm" aria-pressed="false">Klein</button>
           <button type="button" data-size-step="md" class="btn-ghost px-3 text-sm" aria-pressed="true">Mittel</button>
@@ -280,12 +280,12 @@ function isCurrent(href: string): boolean {
         </div>
         <label class="min-w-0 flex-1 md:w-48 md:flex-none">
           <span class="sr-only">Stil suchen</span>
-          <input data-style-search type="search" placeholder="Stil suchen" class="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-base dark:border-white/15 dark:bg-[#112628]" />
+          <input data-style-search type="search" placeholder="Stil suchen" class="h-11 w-full rounded-xl border border-[#E4E4E0] bg-white px-3 text-base dark:border-[#272A30] dark:bg-[#16181C]" />
         </label>
         <button type="button" data-fav-only class="btn-ghost px-3 text-sm" aria-pressed="false">Nur Favoriten</button>
       </div>
     </div>
-    <p data-empty hidden class="mb-4 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm dark:border-white/10 dark:bg-[#112628]">
+    <p data-empty hidden class="mb-4 rounded-xl border border-[#E4E4E0] bg-white px-4 py-3 text-sm dark:border-[#272A30] dark:bg-[#16181C]">
       Noch keine Favoriten. Tippe auf den Stern bei einer Schriftart.
     </p>
     <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -298,23 +298,23 @@ function isCurrent(href: string): boolean {
             hidden={styleMatches(item, preset) ? undefined : true}
             class="min-w-0 max-w-full"
           >
-            <article class="style-card flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+            <article class="style-card flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]">
               <span class="accent-bar" aria-hidden="true"></span>
               <div class="flex items-start justify-between gap-2">
                 <div class="flex min-w-0 items-start gap-2">
-                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#146C6E]/10 text-[#146C6E]" aria-hidden="true">
+                  <span class="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#E4E4E0] bg-[#F7F7F5] text-[#111214] dark:border-[#272A30] dark:bg-[#0D0E10] dark:text-[#F7F7F5]" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14c4-1 6-6 10-8"/><path d="M3 15l2-2"/></svg>
                   </span>
                   <div class="min-w-0">
                     <h3 class="font-display text-lg font-bold tracking-tight">{item.name}</h3>
-                    <p class="mt-1 inline-flex rounded-full bg-[#146C6E]/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#146C6E]">{item.category}</p>
+                    <p class="mt-1 inline-flex rounded-full border border-[#E4E4E0] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#71717A] dark:border-[#272A30]">{item.category}</p>
                   </div>
                 </div>
                 <button type="button" data-fav class="btn-star shrink-0" aria-pressed="false" aria-label={`${item.name} als Favorit speichern`}>
                   ☆
                 </button>
               </div>
-              <p class="sg-preview mt-3 flex min-h-[76px] items-center rounded-xl bg-[#F4F1EA] py-5 leading-relaxed text-[#0F172A] dark:bg-[#0B191A] dark:text-[#F4F1EA]" data-preview>{item.apply(DEFAULT_TEXT)}</p>
+              <p class="sg-preview mt-3 flex min-h-[76px] items-center rounded-xl bg-[#F7F7F5] py-5 leading-relaxed text-[#111214] dark:bg-[#0D0E10] dark:text-[#F7F7F5]" data-preview>{item.apply(DEFAULT_TEXT)}</p>
               <div class="mt-3 grid grid-cols-2 gap-2">
                 <button type="button" data-preview-jump class="btn-ghost" aria-label={`${item.name} in der Vorschau zeigen`}>
                   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>
@@ -330,10 +330,10 @@ function isCurrent(href: string): boolean {
   </section>
 
   <section class="mx-auto w-full min-w-0 max-w-6xl px-4 py-16 sm:px-6 md:py-20" aria-labelledby="finder-title">
-    <div class="grid min-w-0 gap-8 rounded-3xl bg-[#0F3D3E] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
+    <div class="grid min-w-0 gap-8 rounded-2xl border border-[#111214] bg-[#111214] p-6 text-white shadow-sm md:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
       <div class="min-w-0">
         <h2 id="finder-title" class="font-display text-2xl font-bold tracking-tight text-white">Passende Stile finden</h2>
-        <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/80">Tippe einen leuchtenden Punkt. Die Empfehlung steht direkt daneben und filtert die Schriftkarten.</p>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/75">Tippe eine Markierung. Die Empfehlung steht direkt daneben und filtert die Schriftkarten.</p>
         <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3" role="tablist" aria-label="Einsatzort">
           {
             FINDER_TABS.map((tab) => (
@@ -343,7 +343,7 @@ function isCurrent(href: string): boolean {
             ))
           }
         </div>
-        <div class="relative mt-4 min-w-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0b2c2d]">
+        <div class="relative mt-4 min-w-0 overflow-hidden rounded-xl border border-[#272A30] bg-[#16181C]">
           <div data-blueprint="instagram" hidden={mockup === "tattoo" || mockup === "whatsapp"}>
             <svg viewBox="0 0 360 240" class="h-auto w-full" aria-hidden="true">
               <rect x="16" y="16" width="328" height="208" rx="18" fill="none" stroke="rgba(255,255,255,.45)" />
@@ -358,7 +358,7 @@ function isCurrent(href: string): boolean {
           <div data-blueprint="tattoo" hidden={mockup !== "tattoo"}>
             <svg viewBox="0 0 360 240" class="h-auto w-full" aria-hidden="true">
               <path d="M40,70 C90,30 250,24 330,80 C336,130 310,190 250,206 C140,230 60,190 36,140 Z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2" />
-              <path d="M70,150 C140,120 230,120 300,156" fill="none" stroke="#D9381E" stroke-width="2" />
+              <path d="M70,150 C140,120 230,120 300,156" fill="none" stroke="#0047FF" stroke-width="1.5" />
             </svg>
             <button type="button" data-hotspot="fineline" data-hotspot-tab="tattoo" class="hotspot" style="left:22%;top:48%" aria-pressed="false" aria-label="Fineline Handgelenk"><span></span></button>
             <button type="button" data-hotspot="chicano" data-hotspot-tab="tattoo" class="hotspot" style="left:58%;top:40%" aria-pressed="false" aria-label="Chicano Schriftzug"><span></span></button>
@@ -373,8 +373,8 @@ function isCurrent(href: string): boolean {
           </div>
         </div>
       </div>
-      <div class="min-w-0 rounded-2xl border border-white/15 bg-white/5 p-4">
-        <p class="text-sm font-semibold text-white" data-finder-tip>Wähle einen leuchtenden Punkt. Die passenden Stile erscheinen hier.</p>
+      <div class="min-w-0 rounded-xl border border-[#272A30] bg-[#16181C] p-4">
+        <p class="text-sm font-semibold text-white" data-finder-tip>Wähle eine Markierung. Die passenden Stile erscheinen hier.</p>
         <ul class="mt-4 grid gap-2" data-finder-results></ul>
       </div>
     </div>
@@ -385,9 +385,9 @@ function isCurrent(href: string): boolean {
     <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         steps.map((step) => (
-          <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+          <li class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]">
             <div class="flex items-center gap-3">
-              <span class="grid h-11 w-11 place-items-center rounded-2xl bg-[#146C6E]/10 text-[#146C6E]" aria-hidden="true">
+              <span class="grid h-11 w-11 place-items-center rounded-lg border border-[#E4E4E0] bg-[#F7F7F5] text-[#111214] dark:border-[#272A30] dark:bg-[#0D0E10] dark:text-[#F7F7F5]" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6">
                   {step.n === "01" ? <path d="M4 6h14M4 11h10M4 16h8" /> : null}
                   {step.n === "02" ? <path d="M5 16l4-9 3 6 2-3 3 6" /> : null}
@@ -395,7 +395,7 @@ function isCurrent(href: string): boolean {
                   {step.n === "04" ? <path d="M6 15V7h7l3 3v5H6z" /> : null}
                 </svg>
               </span>
-              <p class="font-display text-2xl font-extrabold text-[#146C6E]">{step.n}</p>
+              <p class="font-display text-2xl font-extrabold text-[#111214] dark:text-[#F7F7F5]">{step.n}</p>
             </div>
             <h3 class="mt-3 font-display text-lg font-bold">{step.title}</h3>
             <p class="mt-2 text-sm leading-relaxed">{step.text}</p>
@@ -410,11 +410,11 @@ function isCurrent(href: string): boolean {
     <div class="mt-5 grid gap-4 lg:grid-cols-3">
       {
         beforeAfter.map((card) => (
-          <article class="min-w-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white dark:border-white/10 dark:bg-[#112628]">
-            <p class="border-b border-[#E2E8F0] px-4 py-3 text-sm font-semibold dark:border-white/10">{card.kicker}</p>
+          <article class="min-w-0 overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white dark:border-[#272A30] dark:bg-[#16181C]">
+            <p class="border-b border-[#E4E4E0] px-4 py-3 text-sm font-semibold dark:border-[#272A30]">{card.kicker}</p>
             <div class="grid gap-0 sm:grid-cols-2 lg:grid-cols-1">
-              <p class="sg-preview m-3 rounded-xl bg-[#F1F5F9] py-5 text-slate-500 line-through decoration-slate-400">{card.before}</p>
-              <p class="sg-preview m-3 rounded-xl bg-[#F4F1EA] py-5 text-[#0F172A] dark:bg-[#0B191A] dark:text-[#F4F1EA]">{card.after}</p>
+              <p class="sg-preview m-3 rounded-xl bg-[#F7F7F5] py-5 text-[#71717A] line-through decoration-[#71717A] dark:bg-[#0D0E10]">{card.before}</p>
+              <p class="sg-preview m-3 rounded-xl bg-[#F7F7F5] py-5 text-[#111214] dark:bg-[#0D0E10] dark:text-[#F7F7F5]">{card.after}</p>
             </div>
           </article>
         ))
@@ -435,18 +435,18 @@ function isCurrent(href: string): boolean {
     </article>
     <aside class="min-w-0 space-y-4">
       <ul class="grid grid-cols-2 gap-3">
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M7 14h8M7 18h5" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">60+</p><p class="text-sm">Stile</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M9 14l3 3 7-7" fill="none" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">100%</p><p class="text-sm">Kostenlos</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><text x="4" y="19" fill="#146C6E" font-size="12" font-family="Georgia, serif">äö</text></svg><p class="font-display text-xl font-extrabold text-[#146C6E]">ä ö ü ß</p><p class="text-sm">Umlaut-Safe</p></li>
-        <li class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#146C6E" stroke-width="1.6"/><path d="M14 8v6l4 2" stroke="#D9381E" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#146C6E]">0ms</p><p class="text-sm">Latenz</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="6" width="22" height="16" rx="3" fill="none" stroke="#111214" stroke-width="1.6"/><path d="M7 14h8M7 18h5" stroke="#0047FF" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#111214] dark:text-[#F7F7F5]">72</p><p class="text-sm">Stile</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#111214" stroke-width="1.6"/><path d="M9 14l3 3 7-7" fill="none" stroke="#0047FF" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#111214] dark:text-[#F7F7F5]">100%</p><p class="text-sm">Kostenlos</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><text x="4" y="19" fill="#111214" font-size="12" font-family="Georgia, serif">äö</text></svg><p class="font-display text-xl font-extrabold text-[#111214] dark:text-[#F7F7F5]">ä ö ü ß</p><p class="text-sm">Umlaut-Safe</p></li>
+        <li class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]"><svg class="mb-2" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#111214" stroke-width="1.6"/><path d="M14 8v6l4 2" stroke="#0047FF" stroke-width="1.6"/></svg><p class="font-display text-2xl font-extrabold text-[#111214] dark:text-[#F7F7F5]">0ms</p><p class="text-sm">Latenz</p></li>
       </ul>
-      <div class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+      <div class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]">
         <p class="font-semibold">Umlaut-Probe</p>
-        <p class="sg-preview mt-2 rounded-xl bg-[#F4F1EA] text-base dark:bg-[#0B191A]" data-probe>{probe}</p>
+        <p class="sg-preview mt-2 rounded-xl bg-[#F7F7F5] text-base dark:bg-[#0D0E10]" data-probe>{probe}</p>
       </div>
-      <div class="min-w-0 rounded-2xl border border-[#E2E8F0] bg-white p-4 dark:border-white/10 dark:bg-[#112628]">
+      <div class="min-w-0 rounded-2xl border border-[#E4E4E0] bg-white p-4 dark:border-[#272A30] dark:bg-[#16181C]">
         <p class="font-semibold">Trenner und Symbole</p>
-        <p class="sg-preview mt-2 rounded-xl bg-[#F4F1EA] text-base dark:bg-[#0B191A]" data-symbol-source>{symbolText}</p>
+        <p class="sg-preview mt-2 rounded-xl bg-[#F7F7F5] text-base dark:bg-[#0D0E10]" data-symbol-source>{symbolText}</p>
         <button type="button" data-copy-static data-label="Kopieren" class="btn-copy mt-3 w-full">Kopieren</button>
       </div>
     </aside>
@@ -458,7 +458,7 @@ function isCurrent(href: string): boolean {
     <div class="mt-3 flex max-w-full flex-wrap gap-2">
       {
         platformLinks.map((link) => (
-          <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} class="inline-flex min-h-11 items-center rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold dark:border-white/10 dark:bg-[#112628]">
+          <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} class="hub-pill inline-flex min-h-11 items-center rounded-full border border-[#E4E4E0] bg-white px-4 text-sm font-semibold text-[#3F3F46] dark:border-[#272A30] dark:bg-[#16181C] dark:text-[#D4D4D8]">
             {link.label}
           </a>
         ))
@@ -468,7 +468,7 @@ function isCurrent(href: string): boolean {
     <div class="mt-3 flex max-w-full flex-wrap gap-2">
       {
         styleLinks.map((link) => (
-          <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} class="inline-flex min-h-11 items-center rounded-full border border-[#E2E8F0] bg-white px-4 text-sm font-semibold dark:border-white/10 dark:bg-[#112628]">
+          <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} class="hub-pill inline-flex min-h-11 items-center rounded-full border border-[#E4E4E0] bg-white px-4 text-sm font-semibold text-[#3F3F46] dark:border-[#272A30] dark:bg-[#16181C] dark:text-[#D4D4D8]">
             {link.label}
           </a>
         ))
@@ -480,12 +480,12 @@ function isCurrent(href: string): boolean {
     page.faqs && page.faqs.length > 0 ? (
       <section id="faq" class="scroll-mt-28 mx-auto w-full min-w-0 max-w-6xl px-4 pb-14 sm:px-6">
         <h2 class="font-display text-2xl font-bold tracking-tight">Häufig gestellte Fragen (FAQ)</h2>
-        <div class="mt-4 divide-y divide-[#E2E8F0] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white dark:divide-white/10 dark:border-white/10 dark:bg-[#112628]">
+        <div class="mt-4 divide-y divide-[#E4E4E0] overflow-hidden rounded-2xl border border-[#E4E4E0] bg-white dark:divide-[#272A30] dark:border-[#272A30] dark:bg-[#16181C]">
           {page.faqs.map((faq) => (
             <details class="faq px-4">
               <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-4 py-3 font-semibold">
                 <span>{faq.q}</span>
-                <span aria-hidden="true" class="text-[#146C6E]">+</span>
+                <span aria-hidden="true" class="text-[#111214] dark:text-[#F7F7F5]">+</span>
               </summary>
               <p class="pb-4 leading-relaxed">{faq.a}</p>
             </details>
